@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the associated article."
+type: software
+title: "ML4T student trading convergence: replication materials"
+authors:
+  - family-names: Burz
+    given-names: Silviu
+    orcid: "https://orcid.org/0009-0007-3074-8414"
+  - family-names: Bryant
+    given-names: Steven
+    orcid: "https://orcid.org/0000-0003-0517-7035"
+  - family-names: Joyner
+    given-names: David
+    orcid: "https://orcid.org/0000-0003-0537-6229"
+repository-code: "https://github.com/silviuburz/ml4t-student-trading-convergence"
+url: "https://silviuburz.github.io/ml4t-student-trading-convergence/"
+preferred-citation:
+  type: article
+  title: "Convergence Without More Verbatim Reuse: What Changed in 55,809 Student Reports Across Fourteen Terms, and What Did Not"
+  authors:
+    - family-names: Burz
+      given-names: Silviu
+      orcid: "https://orcid.org/0009-0007-3074-8414"
+    - family-names: Bryant
+      given-names: Steven
+      orcid: "https://orcid.org/0000-0003-0517-7035"
+    - family-names: Joyner
+      given-names: David
+      orcid: "https://orcid.org/0000-0003-0537-6229"
+  journal: "Journal of Learning Analytics"
+  status: in-press
+  notes: "Accepted full research paper, LAK27. The year, volume and DOI will be added on publication."

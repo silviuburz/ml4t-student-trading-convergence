@@ -1,0 +1,4461 @@
+{
+ "about": {
+  "paper": {
+   "title": "Convergence Without More Verbatim Reuse: What Changed in 55,809 Student Reports Across Fourteen Terms, and What Did Not",
+   "authors": [
+    {
+     "name": "Silviu Burz",
+     "orcid": "https://orcid.org/0009-0007-3074-8414"
+    },
+    {
+     "name": "Steven Bryant",
+     "orcid": "https://orcid.org/0000-0003-0517-7035"
+    },
+    {
+     "name": "David Joyner",
+     "orcid": "https://orcid.org/0000-0003-0537-6229"
+    }
+   ],
+   "status": "Accepted full research paper, LAK27. To appear in the Journal of Learning Analytics."
+  },
+  "what_this_file_holds": "Every number printed in the paper, every counted claim, the literal numbers the paper declares, and the derived data they come from. The data are only the parts of the authors' result files that a printed number, a counted claim or a figure reads.",
+  "how_to_trace_a_number": [
+   "Search \"numbers\" for the text as printed, for example \"67.1\". Or run: python reproduce.py --show 67.1",
+   "\"where\" lists every place the paper prints it.",
+   "\"from\" is a reference or formula into \"data\". The reference designs:/crowd/per_term/Spring_2022/ensemble_sharpe means data -> designs -> crowd -> per_term -> Spring_2022 -> ensemble_sharpe.",
+   "\"format\" and \"scale\" turn the raw \"value\" into the printed text."
+  ],
+  "data_sections": {
+   "corpus": "Text measures over the 55,809 reports: phrase, sentence and document-feature sharing, the corpus census and dispositions, and the marker-word check.",
+   "designs": "Declared design choices, accepted benchmark reporting, the trading replay of declared designs, and the significance tests for phrase convergence.",
+   "spec": "Which assignment clauses were present in each term.",
+   "grades": "Shares of reports at full credit, by term.",
+   "phrases": "The two Project 6 five-grams the paper quotes, with their shares.",
+   "sweep": "The phrase-sharing threshold sweep."
+  },
+  "counts": {
+   "numbers": 201,
+   "claims": 20,
+   "literals": 19,
+   "figures": 5,
+   "tables": 4
+  },
+  "not_included": {
+   "student reports": "Student coursework, held under the terms it was submitted under. It cannot be redistributed, even de-identified, because the reports contain worked solutions to assignments that recur every term.",
+   "grading workbooks": "FERPA-protected records. Only per-term shares are here.",
+   "assignment text and answer values": "Course material for assignments that recur every term. The only answer values here are the four that the paper prints.",
+   "replay return paths": "The replay's daily returns. replay/replay.py produces them again from replay/designs.json and the course price files in replay/prices.",
+   "per-report and per-student records": "Withheld to protect students. No value here describes a single report or student."
+  },
+  "provenance": {
+   "built_from_commit": "bd9025886986495275a82a76d11330785d76a465",
+   "camera_ready_package_sha256": "8c2b36fe5df6ee625aa38a22ac7bff29bc7fa4c964dbe04353f478068d849145",
+   "artifacts": [
+    {
+     "section": "corpus",
+     "file": "results/corpus_measures.json",
+     "sha256": "47f32896a024f202bb003fa0df91409169ceeb2fe917efd726ef04a5bea52c49",
+     "bytes": 5797014
+    },
+    {
+     "section": "designs",
+     "file": "results/design_measures.json",
+     "sha256": "f017485c09d29ecc730df601a1204fb683e507959e98da6cadee515ece167692",
+     "bytes": 152078
+    },
+    {
+     "section": "spec",
+     "file": "results/spec_stability.json",
+     "sha256": "328e713d63f939bace795f0cf2b9044bb98775766710942d6d843a3cddb62e37",
+     "bytes": 9716
+    },
+    {
+     "section": "grades",
+     "file": "results/grade_measures.json",
+     "sha256": "eec45a7dd875ef5553c7123d449436382abfaac3a68117d1b6cbd4336c26bef1",
+     "bytes": 10126
+    },
+    {
+     "section": "phrases",
+     "file": "results/fivegram_examples.json",
+     "sha256": "e81aae9a6b62246d9e5f8dce5b7868194bcd0b50082acbcae128a4d46d7092f0",
+     "bytes": 203583
+    },
+    {
+     "section": "sweep",
+     "file": "results/threshold_sweep.json",
+     "sha256": "4e0c2473d2d219dca4eb0b27761995bd893068533eeef1a995e9cb9ab66fc07b",
+     "bytes": 20721
+    }
+   ],
+   "builder": {
+    "file": "canary/make_paper_data.py (authors' private repository)",
+    "commit": "bd9025886986495275a82a76d11330785d76a465",
+    "uncommitted_changes": false
+   },
+   "generated_utc": "2026-11-30T12:36:26+00:00"
+  }
+ },
+ "numbers": [
+  {
+   "id": "corpus.documents",
+   "printed": "55,809",
+   "where": [
+    "Title",
+    "Abstract",
+    "Section 1",
+    "Section 3.1",
+    "Section 3.2",
+    "Table 1"
+   ],
+   "describes": "eligible documents analyzed",
+   "value": 55809,
+   "from": "corpus:/dispositions/eligible",
+   "format": "{:,}"
+  },
+  {
+   "id": "prose.excess5_pre",
+   "printed": "0.27",
+   "where": [
+    "Abstract",
+    "Section 4.1",
+    "Table 4"
+   ],
+   "describes": "mean 5-gram excess over the pre-release terms",
+   "value": 0.2694338302681855,
+   "from": "designs:/prose_significance/5gram/pre_mean",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "prose.excess5_post",
+   "printed": "2.95",
+   "where": [
+    "Abstract",
+    "Section 4.1",
+    "Table 4"
+   ],
+   "value": 2.9537366215696417,
+   "from": "designs:/prose_significance/5gram/post_mean",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "prose.delta5",
+   "printed": "+2.68",
+   "where": [
+    "Abstract",
+    "Section 4.1",
+    "Section 4.2"
+   ],
+   "value": 2.684302791301456,
+   "from": "designs:/prose_significance/5gram/post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "prose.delta5_ci",
+   "printed": "[2.23, 3.15]",
+   "where": [
+    "Abstract",
+    "Section 4.1"
+   ],
+   "describes": "pre/post difference interval from resampling students within terms",
+   "value": [
+    2.233006847281167,
+    3.148202672810266
+   ],
+   "from": "designs:/prose_cluster_bootstrap/pre_post/post_minus_pre_ci",
+   "format": "[{:.2f}, {:.2f}]"
+  },
+  {
+   "id": "verbatim.first",
+   "printed": "1.80",
+   "where": [
+    "Abstract",
+    "Notes for Practice",
+    "Section 4.1",
+    "Table 4"
+   ],
+   "describes": "within-term sentence overlap, 2022, per cent",
+   "value": 1.7986065758882748,
+   "from": "corpus:/features/sentence/within_by_year/2022",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "verbatim.last",
+   "printed": "0.51",
+   "where": [
+    "Abstract",
+    "Notes for Practice",
+    "Section 4.1",
+    "Table 4"
+   ],
+   "value": 0.507938128325567,
+   "from": "corpus:/features/sentence/within_by_year/2026",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "crowd.eff_drop",
+   "printed": "67.1",
+   "where": [
+    "Abstract",
+    "Notes for Practice",
+    "Section 4.4"
+   ],
+   "value": 67.06324453348125,
+   "from": "100 * (1 - designs:/crowd/per_term/Spring_2026/inverse_simpson / designs:/crowd/per_term/Spring_2022/inverse_simpson)",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "outcome.drop",
+   "printed": "18.6",
+   "where": [
+    "Abstract",
+    "Section 4.4"
+   ],
+   "value": 18.588097329225008,
+   "from": "100 * (1 - designs:/crowd/per_term/Spring_2026/ensemble_sharpe / designs:/crowd/per_term/Spring_2022/ensemble_sharpe)",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "students.distinct",
+   "printed": "15,238",
+   "where": [
+    "Section 3.1"
+   ],
+   "describes": "distinct students contributing at least one eligible report",
+   "value": 15238,
+   "from": "corpus:/students/distinct",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.manifest_rows",
+   "printed": "56,202",
+   "where": [
+    "Section 3.2",
+    "Table 1"
+   ],
+   "describes": "rows in the ingestion manifest before eligibility",
+   "value": 56202,
+   "from": "corpus:/dispositions/manifest_rows",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.excluded_total",
+   "printed": "393",
+   "where": [
+    "Section 3.2",
+    "Table 1"
+   ],
+   "describes": "documents adjudicated out of the analyzed set",
+   "value": 393,
+   "from": "corpus:/dispositions/counts/excluded_not_a_report + corpus:/dispositions/counts/excluded_unreadable + corpus:/dispositions/counts/failed_extract + corpus:/dispositions/counts/failed_download",
+   "format": "{:,.0f}"
+  },
+  {
+   "id": "corpus.words",
+   "printed": "86,942,642",
+   "where": [
+    "Section 3.2"
+   ],
+   "describes": "total words across the eligible corpus",
+   "value": 86942642,
+   "from": "corpus:/corpus/words",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.median_words",
+   "printed": "1,492",
+   "where": [
+    "Section 3.2"
+   ],
+   "describes": "median report length",
+   "value": 1492,
+   "from": "corpus:/corpus/median_words",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.text_layer",
+   "printed": "52,715",
+   "where": [
+    "Section 3.2"
+   ],
+   "describes": "documents whose PDF carried an extractable text layer",
+   "value": 52715,
+   "from": "corpus:/meta/text_layer_documents",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.clean",
+   "printed": "50,720",
+   "where": [
+    "Table 1"
+   ],
+   "value": 50720,
+   "from": "corpus:/dispositions/counts/clean",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.repaired",
+   "printed": "2,272",
+   "where": [
+    "Table 1"
+   ],
+   "value": 2272,
+   "from": "corpus:/dispositions/counts/repaired_ocr_map",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.ocr_no_text_layer",
+   "printed": "2,614",
+   "where": [
+    "Table 1"
+   ],
+   "value": 2614,
+   "from": "corpus:/dispositions/counts/ocr_no_text_layer",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.ocr_fallback",
+   "printed": "203",
+   "where": [
+    "Table 1"
+   ],
+   "value": 203,
+   "from": "corpus:/dispositions/counts/ocr_fallback",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.excluded_not_report",
+   "printed": "238",
+   "where": [
+    "Table 1"
+   ],
+   "value": 238,
+   "from": "corpus:/dispositions/counts/excluded_not_a_report",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.excluded_unreadable",
+   "printed": "144",
+   "where": [
+    "Table 1"
+   ],
+   "value": 144,
+   "from": "corpus:/dispositions/counts/excluded_unreadable",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.failed_extract",
+   "printed": "10",
+   "where": [
+    "Table 1"
+   ],
+   "value": 10,
+   "from": "corpus:/dispositions/counts/failed_extract",
+   "format": "{:,}"
+  },
+  {
+   "id": "corpus.failed_download",
+   "printed": "1",
+   "where": [
+    "Table 1"
+   ],
+   "value": 1,
+   "from": "corpus:/dispositions/counts/failed_download",
+   "format": "{:,}"
+  },
+  {
+   "id": "privacy.flagged_total",
+   "printed": "8",
+   "where": [
+    "Section 3.3"
+   ],
+   "describes": "candidate identifier tokens remaining after the source scrub",
+   "value": 8,
+   "from": "corpus:/identifier_risk/flagged_total",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "students.four_reports",
+   "printed": "11,207",
+   "where": [
+    "Section 3.3"
+   ],
+   "describes": "students contributing exactly four eligible reports",
+   "value": 11207,
+   "from": "corpus:/students/documents_per_student/4",
+   "format": "{:,}"
+  },
+  {
+   "id": "students.repeat",
+   "printed": "876",
+   "where": [
+    "Section 3.3"
+   ],
+   "describes": "students appearing in more than one term",
+   "value": 876,
+   "from": "corpus:/students/repeat_students",
+   "format": "{:,}"
+  },
+  {
+   "id": "students.repeat_documents",
+   "printed": "4,838",
+   "where": [
+    "Section 3.3"
+   ],
+   "value": 4838,
+   "from": "corpus:/students/repeat_documents",
+   "format": "{:,}"
+  },
+  {
+   "id": "students.identical_across_terms",
+   "printed": "189",
+   "where": [
+    "Section 3.3"
+   ],
+   "describes": "a student's own text resubmitted byte-identically in a later term",
+   "value": 189,
+   "from": "corpus:/students/identical_text_across_terms",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.students_growth",
+   "printed": "30.3",
+   "where": [
+    "Table 2",
+    "Section 4.4"
+   ],
+   "value": 30.347144456886888,
+   "from": "100 * (designs:/crowd/per_term/Spring_2026/students / designs:/crowd/per_term/Spring_2022/students - 1)",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "method.cell_sample",
+   "printed": "400",
+   "where": [
+    "Section 3.6"
+   ],
+   "describes": "documents drawn per project-term cell",
+   "value": 400,
+   "from": "corpus:/meta/parameters/cell_sample",
+   "format": "{:,}"
+  },
+  {
+   "id": "method.seed",
+   "printed": "13",
+   "where": [
+    "Section 3.6"
+   ],
+   "value": 13,
+   "from": "corpus:/meta/parameters/seed",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "method.min_sharing_docs",
+   "printed": "3",
+   "where": [
+    "Section 3.6"
+   ],
+   "describes": "other reports required before an n-gram type counts as shared",
+   "value": 3,
+   "from": "corpus:/meta/parameters/min_sharing_docs",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "method.boilerplate_cap",
+   "printed": "50",
+   "where": [
+    "Section 3.6",
+    "Section 4.1"
+   ],
+   "describes": "share of reference reports above which an n-gram type is excluded as boilerplate",
+   "value": 50.0,
+   "from": "corpus:/meta/parameters/boilerplate_share",
+   "format": "{:.0f}",
+   "scale": 100
+  },
+  {
+   "id": "sweep.floor_min",
+   "printed": "2",
+   "where": [
+    "Section 3.6"
+   ],
+   "describes": "lowest sharing floor in the threshold sweep, other reports",
+   "value": 2,
+   "from": "sweep:/floors/0",
+   "format": "{:d}"
+  },
+  {
+   "id": "sweep.floor_max",
+   "printed": "10",
+   "where": [
+    "Section 3.6"
+   ],
+   "describes": "highest sharing floor in the threshold sweep, other reports",
+   "value": 10,
+   "from": "sweep:/floors/3",
+   "format": "{:d}"
+  },
+  {
+   "id": "sweep.cap_min",
+   "printed": "25",
+   "where": [
+    "Section 3.6"
+   ],
+   "describes": "lowest frequency cap in the threshold sweep, percent of the reference set",
+   "value": 25.0,
+   "from": "sweep:/caps/0",
+   "format": "{:.0f}",
+   "scale": 100
+  },
+  {
+   "id": "method.marker_floor",
+   "printed": "50",
+   "where": [
+    "Section 3.6",
+    "Table 3 caption",
+    "Section 4.2"
+   ],
+   "describes": "documents a word must appear in to be ranked",
+   "value": 50,
+   "from": "corpus:/lexicon/min_documents",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "method.min_sentence_words",
+   "printed": "12",
+   "where": [
+    "Section 3.6",
+    "Section 4.1"
+   ],
+   "describes": "shortest sentence admitted to the verbatim-reuse measure",
+   "value": 12,
+   "from": "corpus:/meta/parameters/min_sentence_words",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "method.bootstrap_reps",
+   "printed": "2,000",
+   "where": [
+    "Section 3.7"
+   ],
+   "value": 2000,
+   "from": "designs:/prose_cluster_bootstrap/replicates",
+   "format": "{:,}"
+  },
+  {
+   "id": "method.permutations",
+   "printed": "10,000",
+   "where": [
+    "Section 3.7"
+   ],
+   "value": 10000,
+   "from": "designs:/prose_significance/5gram/permutations",
+   "format": "{:,}"
+  },
+  {
+   "id": "method.changepoint_reps",
+   "printed": "2,000",
+   "where": [
+    "Section 3.8"
+   ],
+   "value": 2000,
+   "from": "designs:/changepoints/bootstrap_reps",
+   "format": "{:,}"
+  },
+  {
+   "id": "extract.sampled",
+   "printed": "42",
+   "where": [
+    "Section 3.9"
+   ],
+   "describes": "total validation rows sampled before codability decisions",
+   "value": 42,
+   "from": "designs:/extraction_validation/reports_scored + designs:/extraction_validation/human_marked_unusable + designs:/extraction_validation/left_uncoded",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.reports",
+   "printed": "33",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 33,
+   "from": "designs:/extraction_validation/reports_scored",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.unusable",
+   "printed": "8",
+   "where": [
+    "Section 3.9"
+   ],
+   "describes": "reports the human coder marked unusable",
+   "value": 8,
+   "from": "designs:/extraction_validation/human_marked_unusable",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.uncoded",
+   "printed": "1",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 1,
+   "from": "designs:/extraction_validation/left_uncoded",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.true_positives",
+   "printed": "158",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 158,
+   "from": "designs:/extraction_validation/true_positives",
+   "format": "{:,}"
+  },
+  {
+   "id": "extract.human_positives",
+   "printed": "164",
+   "where": [
+    "Section 3.9"
+   ],
+   "describes": "all techniques marked by the human coder",
+   "value": 164,
+   "from": "designs:/extraction_validation/true_positives + designs:/extraction_validation/false_negatives",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.false_positives",
+   "printed": "8",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 8,
+   "from": "designs:/extraction_validation/false_positives",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.false_negatives",
+   "printed": "6",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 6,
+   "from": "designs:/extraction_validation/false_negatives",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "extract.precision",
+   "printed": "0.952",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 0.9518072289156626,
+   "from": "designs:/extraction_validation/precision",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "extract.recall",
+   "printed": "0.963",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 0.9634146341463414,
+   "from": "designs:/extraction_validation/recall",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "extract.f1",
+   "printed": "0.958",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 0.9575757575757576,
+   "from": "designs:/extraction_validation/f1",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "extract.exact_matches",
+   "printed": "26",
+   "where": [
+    "Section 3.9"
+   ],
+   "value": 26,
+   "from": "designs:/extraction_validation/exact_set_matches",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "crowd.designs",
+   "printed": "1,499",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "distinct declared designs executed",
+   "value": 1499,
+   "from": "designs:/crowd/unique_baskets",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.bags",
+   "printed": "20",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "bagged trees in the fixed learner",
+   "value": 20,
+   "from": "designs:/crowd/bags",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "crowd.leaf_size",
+   "printed": "5",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "leaf size of each tree in the fixed learner",
+   "value": 5,
+   "from": "designs:/crowd/leaf_size",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "crowd.label_threshold",
+   "printed": "2",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "return move that separates the label classes",
+   "value": 2.0,
+   "from": "designs:/crowd/label_threshold",
+   "format": "{:.0f}",
+   "scale": 100
+  },
+  {
+   "id": "crowd.label_horizon",
+   "printed": "10",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "trading days ahead the label looks",
+   "value": 10,
+   "from": "designs:/crowd/label_horizon",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "replay.draws_other",
+   "printed": "20",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "learner draws averaged into each design's path on the other stocks and labels",
+   "value": 20,
+   "from": "designs:/robustness/by_symbol/AAPL/learner_draws",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "replay.precision_limit",
+   "printed": "0.03",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "Monte Carlo standard error of the spring contrast above which draws were added",
+   "value": 0.03,
+   "from": "designs:/replay_draws/precision/limit",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "replay.draws",
+   "printed": "40",
+   "where": [
+    "Section 3.10"
+   ],
+   "describes": "learner draws averaged into each design's path on the assignment's stock",
+   "value": 40,
+   "from": "designs:/crowd/learner_draws",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "replay.bootstrap_reps",
+   "printed": "500",
+   "where": [
+    "Section 3.10"
+   ],
+   "value": 500,
+   "from": "designs:/crowd/spring_sharpe_contrast/replicates",
+   "format": "{:,}"
+  },
+  {
+   "id": "prose.slope5",
+   "printed": "+0.180",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "points per term, weighted least squares",
+   "value": 0.18031438747890324,
+   "from": "designs:/prose_significance/5gram/slope_per_term",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "prose.slope5_student_ci",
+   "printed": "[0.147, 0.212]",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "slope interval from resampling students within term",
+   "value": [
+    0.14677794833034374,
+    0.21190877758627233
+   ],
+   "from": "designs:/prose_cluster_bootstrap/slope_ci",
+   "format": "[{:.3f}, {:.3f}]"
+  },
+  {
+   "id": "prose.p5",
+   "printed": "0.0002",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.00019998000199980003,
+   "from": "designs:/prose_significance/5gram/permutation_p",
+   "format": "{:.4f}"
+  },
+  {
+   "id": "spec.delta",
+   "printed": "+2.53",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "pre/post difference with assignment text discarded, percentage points",
+   "value": 2.5349706376065955,
+   "from": "designs:/prose_significance/spec_filtered/post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "robust.all_min",
+   "printed": "+2.18",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "smallest pre/post difference across the assignment-text, project-drop and single-project variants",
+   "value": 2.1824705459604834,
+   "from": "min(designs:/prose_significance/spec_filtered/post_minus_pre, designs:/prose_significance/without_project_1/post_minus_pre, designs:/prose_significance/without_project_3/post_minus_pre, designs:/prose_significance/without_project_6/post_minus_pre, designs:/prose_significance/without_project_8/post_minus_pre, designs:/prose_significance/by_project/Project_1/post_minus_pre, designs:/prose_significance/by_project/Project_3/post_minus_pre, designs:/prose_significance/by_project/Project_6/post_minus_pre, designs:/prose_significance/by_project/Project_8/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_1/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_3/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_6/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_8/post_minus_pre)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "robust.all_max",
+   "printed": "+2.98",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "largest pre/post difference across the assignment-text, project-drop and single-project variants",
+   "value": 2.976147076692064,
+   "from": "max(designs:/prose_significance/spec_filtered/post_minus_pre, designs:/prose_significance/without_project_1/post_minus_pre, designs:/prose_significance/without_project_3/post_minus_pre, designs:/prose_significance/without_project_6/post_minus_pre, designs:/prose_significance/without_project_8/post_minus_pre, designs:/prose_significance/by_project/Project_1/post_minus_pre, designs:/prose_significance/by_project/Project_3/post_minus_pre, designs:/prose_significance/by_project/Project_6/post_minus_pre, designs:/prose_significance/by_project/Project_8/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_1/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_3/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_6/post_minus_pre, designs:/prose_significance/spec_filtered_by_project/Project_8/post_minus_pre)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "sweep.single_min",
+   "printed": "+1.35",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "smallest five-gram pre/post difference when one threshold changes at a time",
+   "value": 1.3484926542620879,
+   "from": "sweep:/single_threshold/min_post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "sweep.single_max",
+   "printed": "+3.25",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "largest five-gram pre/post difference when one threshold changes at a time",
+   "value": 3.247316746281963,
+   "from": "sweep:/single_threshold/max_post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "sweep.grid_count",
+   "printed": "16",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "number of floor and cap combinations in the full sweep",
+   "value": 16,
+   "from": "sweep:/full_grid/settings",
+   "format": "{:d}"
+  },
+  {
+   "id": "sweep.grid_min",
+   "printed": "+1.31",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "smallest five-gram pre/post difference across the full sweep",
+   "value": 1.3149958173607679,
+   "from": "sweep:/full_grid/min_post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "sweep.grid_max",
+   "printed": "+3.51",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "largest five-gram pre/post difference across the full sweep",
+   "value": 3.5085497983009115,
+   "from": "sweep:/full_grid/max_post_minus_pre",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "robust.through_spring_2025_slope",
+   "printed": "+0.111",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "phrase-overlap trend through spring 2025, points per term",
+   "value": 0.11097178867495343,
+   "from": "designs:/prose_cluster_bootstrap/through_spring_2025/slope_per_term",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "robust.through_spring_2025_ci",
+   "printed": "[0.064, 0.158]",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": [
+    0.06365597620190223,
+    0.15777196921157907
+   ],
+   "from": "designs:/prose_cluster_bootstrap/through_spring_2025/slope_ci",
+   "format": "[{:.3f}, {:.3f}]"
+  },
+  {
+   "id": "robust.through_spring_2025_p",
+   "printed": "0.021",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.021497850214978503,
+   "from": "designs:/prose_cluster_bootstrap/through_spring_2025/permutation_p",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "robust.summer_2025",
+   "printed": "1.00",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 1.0026794245931934,
+   "from": "designs:/prose_cluster_bootstrap/late_window/Summer_2025",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "robust.fall_2025",
+   "printed": "0.74",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.736227562570621,
+   "from": "designs:/prose_cluster_bootstrap/late_window/Fall_2025",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "robust.spring_2026",
+   "printed": "2.35",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 2.3464025442605507,
+   "from": "designs:/prose_cluster_bootstrap/late_window/Spring_2026",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "robust.summer_2026",
+   "printed": "3.56",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 3.5610706988787335,
+   "from": "designs:/prose_cluster_bootstrap/late_window/Summer_2026",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "prose.p8",
+   "printed": "0.0003",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.00029997000299970003,
+   "from": "designs:/prose_significance/8gram/permutation_p",
+   "format": "{:.4f}"
+  },
+  {
+   "id": "prose.p12",
+   "printed": "0.0322",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.0321967803219678,
+   "from": "designs:/prose_significance/12gram/permutation_p",
+   "format": "{:.4f}"
+  },
+  {
+   "id": "conv.within5_change",
+   "printed": "+1.93",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "absolute change in within-term five-gram sharing, percentage points",
+   "value": 1.9321691673150843,
+   "from": "100 * (corpus:/convergence/5/within_by_year/2026 - corpus:/convergence/5/within_by_year/2022)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "conv.within8_change",
+   "printed": "+0.46",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "absolute change in within-term eight-gram sharing, percentage points",
+   "value": 0.45772270297689854,
+   "from": "100 * (corpus:/convergence/8/within_by_year/2026 - corpus:/convergence/8/within_by_year/2022)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "conv.within12_change",
+   "printed": "+0.04",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "absolute change in within-term twelve-gram sharing, percentage points",
+   "value": 0.04364653837102641,
+   "from": "100 * (corpus:/convergence/12/within_by_year/2026 - corpus:/convergence/12/within_by_year/2022)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "phrase.p6_signal",
+   "printed": "crosses above the signal line",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "a Project 6 five-gram among the largest rises before the 2025 revision",
+   "value": "crosses above the signal line",
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/1/fivegram",
+   "format": "{}"
+  },
+  {
+   "id": "phrase.p6_signal_early",
+   "printed": "13.0",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 12.954876273653564,
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/1/share_early",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "phrase.p6_signal_late",
+   "printed": "28.2",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 28.174123337363966,
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/1/share_late",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "phrase.p6_sma",
+   "printed": "the simple moving average sma",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "the Project 6 definition of the simple moving average, which rose as its use fell",
+   "value": "the simple moving average sma",
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/9/fivegram",
+   "format": "{}"
+  },
+  {
+   "id": "phrase.p6_sma_early",
+   "printed": "18.5",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 18.522561863173216,
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/9/share_early",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "phrase.p6_sma_late",
+   "printed": "30.7",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 30.713422007255136,
+   "from": "phrases:/by_comparison/2022_to_before_revision/Project_6/top/9/share_late",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "conv.within_first",
+   "printed": "7.41",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "raw within-term 5-gram overlap, first year",
+   "value": 7.410203376672203,
+   "from": "corpus:/convergence/5/within_by_year/2022",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "conv.within_last",
+   "printed": "9.34",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 9.342372543987288,
+   "from": "corpus:/convergence/5/within_by_year/2026",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "conv.cross_first",
+   "printed": "7.14",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "raw cross-term 5-gram overlap, first year",
+   "value": 7.140769546404018,
+   "from": "corpus:/convergence/5/cross_term_by_year/2022",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "conv.cross_last",
+   "printed": "6.39",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 6.388635922417644,
+   "from": "corpus:/convergence/5/cross_term_by_year/2026",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "verbatim.cross_first",
+   "printed": "1.77",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "cross-term sentence overlap, 2022, per cent",
+   "value": 1.7686285847833647,
+   "from": "designs:/verbatim_context/by_year/2022/cross_term",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "verbatim.cross_last",
+   "printed": "0.38",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.37758910024500286,
+   "from": "designs:/verbatim_context/by_year/2026/cross_term",
+   "format": "{:.2f}",
+   "scale": 100
+  },
+  {
+   "id": "verbatim.excess_first",
+   "printed": "+0.03",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "within-minus-control sentence overlap, 2022, percentage points",
+   "value": 0.029977991104910076,
+   "from": "designs:/verbatim_context/by_year/2022/excess",
+   "format": "{:+.2f}",
+   "scale": 100
+  },
+  {
+   "id": "verbatim.excess_last",
+   "printed": "+0.13",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 0.1303490280805641,
+   "from": "designs:/verbatim_context/by_year/2026/excess",
+   "format": "{:+.2f}",
+   "scale": 100
+  },
+  {
+   "id": "citation.top10_first",
+   "printed": "44.1",
+   "where": [
+    "Section 4.1",
+    "Table 4"
+   ],
+   "value": 44.111111111111114,
+   "from": "corpus:/citations/top10_by_year/2022",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "citation.top10_last",
+   "printed": "34.5",
+   "where": [
+    "Section 4.1",
+    "Table 4"
+   ],
+   "value": 34.54166666666667,
+   "from": "corpus:/citations/top10_by_year/2026",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "vocab.entropy_first",
+   "printed": "8.43",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 8.425739831083712,
+   "from": "corpus:/vocabulary/word_entropy_by_year/2022",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "vocab.entropy_last",
+   "printed": "8.69",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 8.689900871262147,
+   "from": "corpus:/vocabulary/word_entropy_by_year/2026",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "heading.excess_first",
+   "printed": "+2.93",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "heading-set excess overlap, first year mean, percentage points",
+   "value": 2.9327976804472446,
+   "from": "100 * (corpus:/features/heading/by_term/0/excess + corpus:/features/heading/by_term/1/excess + corpus:/features/heading/by_term/2/excess) / 3",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "heading.excess_last",
+   "printed": "-8.34",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": -8.335040459853479,
+   "from": "100 * (corpus:/features/heading/by_term/12/excess + corpus:/features/heading/by_term/13/excess) / 2",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "cite.excess_first",
+   "printed": "+2.17",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "citation-set excess overlap, first year mean, percentage points",
+   "value": 2.165160083853294,
+   "from": "100 * (corpus:/features/citation/by_term/0/excess + corpus:/features/citation/by_term/1/excess + corpus:/features/citation/by_term/2/excess) / 3",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "cite.excess_last",
+   "printed": "+13.94",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 13.941112308537,
+   "from": "100 * (corpus:/features/citation/by_term/12/excess + corpus:/features/citation/by_term/13/excess) / 2",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "dist.p50_ratio",
+   "printed": "26",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "change in the median of the pairwise-similarity distribution",
+   "value": 26.068376068376065,
+   "from": "100 * (corpus:/distribution/movement_2022_to_2026/2/ratio - 1)",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "dist.p75_ratio",
+   "printed": "29",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 29.253594371367384,
+   "from": "100 * (corpus:/distribution/movement_2022_to_2026/3/ratio - 1)",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "dist.p99_ratio",
+   "printed": "21",
+   "where": [
+    "Section 4.1"
+   ],
+   "describes": "magnitude of the fall in the 99th percentile",
+   "value": 20.648792771441272,
+   "from": "abs(100 * (corpus:/distribution/movement_2022_to_2026/6/ratio - 1))",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "break.prose_term",
+   "printed": "Summer 2025",
+   "where": [
+    "Section 4.1",
+    "Section 4.3"
+   ],
+   "value": "Summer_2025",
+   "from": "designs:/changepoints/series/ngram5_excess/changepoint_term",
+   "format": "{}",
+   "replace": {
+    "_": " "
+   }
+  },
+  {
+   "id": "break.prose_bic",
+   "printed": "+6.6",
+   "where": [
+    "Section 4.1"
+   ],
+   "value": 6.601787443867265,
+   "from": "designs:/changepoints/series/ngram5_excess/best_delta_bic",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "marker.robust_ratio",
+   "printed": "2.28",
+   "where": [
+    "Section 4.2"
+   ],
+   "value": 2.276276315019892,
+   "from": "corpus:/lexicon/marker_ranks/6/ratio",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "marker.market_ratio",
+   "printed": "2.00",
+   "where": [
+    "Section 4.2"
+   ],
+   "describes": "change ratio for a frequent domain control word",
+   "value": 2.004213507382978,
+   "from": "corpus:/lexicon/marker_ranks/13/ratio",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "textlayer.delta",
+   "printed": "+2.34",
+   "where": [
+    "Section 4.2"
+   ],
+   "describes": "five-gram pre/post difference among text-layer documents only",
+   "value": 2.3442920141874644,
+   "from": "100 * (corpus:/convergence/variants/text_layer_only/excess_by_year/2026 - corpus:/convergence/variants/text_layer_only/excess_by_year/2022)",
+   "format": "{:+.2f}"
+  },
+  {
+   "id": "design.bollinger_first",
+   "printed": "90.0",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 90.03359462486003,
+   "from": "designs:/design/Spring_2022/canonical_pct/bollinger",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.bollinger_last",
+   "printed": "90.4",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 90.39301310043668,
+   "from": "designs:/design/Summer_2026/canonical_pct/bollinger",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.sma_first",
+   "printed": "68.8",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 68.75699888017917,
+   "from": "designs:/design/Spring_2022/canonical_pct/sma",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.sma_last",
+   "printed": "31.7",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 31.65938864628821,
+   "from": "designs:/design/Summer_2026/canonical_pct/sma",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.rsi_first",
+   "printed": "30.1",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 30.123180291153414,
+   "from": "designs:/design/Spring_2022/canonical_pct/rsi",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.rsi_last",
+   "printed": "65.5",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 65.50218340611353,
+   "from": "designs:/design/Summer_2026/canonical_pct/rsi",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.pair_sum_first",
+   "printed": "98.9",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "SMA plus RSI, first term",
+   "value": 98.88017917133259,
+   "from": "designs:/design/Spring_2022/canonical_pct/sma + designs:/design/Spring_2022/canonical_pct/rsi",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.pair_sum_last",
+   "printed": "97.2",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 97.16157205240174,
+   "from": "designs:/design/Summer_2026/canonical_pct/sma + designs:/design/Summer_2026/canonical_pct/rsi",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.macd_shift",
+   "printed": "20",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 20.103473400587774,
+   "from": "designs:/design/Summer_2026/canonical_pct/macd - designs:/design/Spring_2022/canonical_pct/macd",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "design.cci_shift",
+   "printed": "19",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 19.093434133508072,
+   "from": "designs:/design/Summer_2026/canonical_pct/cci - designs:/design/Spring_2022/canonical_pct/cci",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "design.sma_t",
+   "printed": "-9.0",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": -9.013880364112499,
+   "from": "designs:/changepoints/series/sma_share/trend/t_statistic",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.rsi_t",
+   "printed": "+10.2",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 10.239250138220577,
+   "from": "designs:/changepoints/series/rsi_share/trend/t_statistic",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "tri.p6_first",
+   "printed": "24.9",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "share of reports mentioning RSI more often than SMA, Project 6",
+   "value": 24.92725509214355,
+   "from": "designs:/triangulation/project_6/Spring_2022/rsi_exceeds_sma_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "tri.p6_last",
+   "printed": "61.9",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 61.93293885601578,
+   "from": "designs:/triangulation/project_6/Summer_2026/rsi_exceeds_sma_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "tri.p8_first",
+   "printed": "25.3",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 25.304878048780488,
+   "from": "designs:/triangulation/project_8/Spring_2022/rsi_exceeds_sma_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "tri.p8_last",
+   "printed": "61.1",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 61.10019646365422,
+   "from": "designs:/triangulation/project_8/Summer_2026/rsi_exceeds_sma_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.rsi_step_term",
+   "printed": "Summer 2023",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "preferred RSI level-shift candidate; the fitted level changes after this term",
+   "value": "Summer_2023",
+   "from": "designs:/changepoints/series/rsi_share/models/step/changepoint_term",
+   "format": "{}",
+   "replace": {
+    "_": " "
+   }
+  },
+  {
+   "id": "design.rsi_bic",
+   "printed": "+3.6",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "best delta-BIC against a no-break line for the RSI series",
+   "value": 3.63141661539953,
+   "from": "designs:/changepoints/series/rsi_share/best_delta_bic",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "design.sma_preferred",
+   "printed": "no break",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": "no_break",
+   "from": "designs:/changepoints/series/sma_share/preferred_model",
+   "format": "{}",
+   "replace": {
+    "no_break": "no break"
+   }
+  },
+  {
+   "id": "design.sma_bic",
+   "printed": "-2.7",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "best delta-BIC against a no-break line for the SMA series",
+   "value": -2.7292191555517604,
+   "from": "designs:/changepoints/series/sma_share/best_delta_bic",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "design.free_pre",
+   "printed": "10.3",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "free-slot exercise pooled over pre-treatment terms",
+   "value": 10.344827586206897,
+   "from": "designs:/design/pooled_free_slot/pre/pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.free_pre_ci",
+   "printed": "[9.2, 11.6]",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": [
+    9.19069078422419,
+    11.625342919524742
+   ],
+   "from": "designs:/design/pooled_free_slot/pre/ci",
+   "format": "[{:.1f}, {:.1f}]"
+  },
+  {
+   "id": "design.free_post",
+   "printed": "6.4",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 6.350184956843403,
+   "from": "designs:/design/pooled_free_slot/post/pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.free_post_ci",
+   "printed": "[5.3, 7.6]",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": [
+    5.263447622764443,
+    7.643197157391264
+   ],
+   "from": "designs:/design/pooled_free_slot/post/ci",
+   "format": "[{:.1f}, {:.1f}]"
+  },
+  {
+   "id": "design.composite_first",
+   "printed": "15.1",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 15.117581187010078,
+   "from": "designs:/design/Spring_2022/composite_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.composite_last",
+   "printed": "6.3",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 6.331877729257642,
+   "from": "designs:/design/Summer_2026/composite_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.free_peak",
+   "printed": "13.0",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "the interior maximum, which is why endpoints alone will not do",
+   "value": 13.028571428571428,
+   "from": "designs:/design/Spring_2024/free_slot_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "break.freeslot_slope_term",
+   "printed": "Spring 2024",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "free-slot slope-change candidate",
+   "value": "Spring_2024",
+   "from": "designs:/changepoints/series/free_slot_exercise/models/slope/changepoint_term",
+   "format": "{}",
+   "replace": {
+    "_": " "
+   }
+  },
+  {
+   "id": "break.freeslot_slope_bic",
+   "printed": "+2.4",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 2.407859521398194,
+   "from": "designs:/changepoints/series/free_slot_exercise/models/slope/delta_bic_vs_no_break",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "break.freeslot_step_term",
+   "printed": "Summer 2024",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "free-slot level-shift candidate",
+   "value": "Summer_2024",
+   "from": "designs:/changepoints/series/free_slot_exercise/models/step/changepoint_term",
+   "format": "{}",
+   "replace": {
+    "_": " "
+   }
+  },
+  {
+   "id": "break.freeslot_step_bic",
+   "printed": "+2.7",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 2.7463186020465287,
+   "from": "designs:/changepoints/series/free_slot_exercise/models/step/delta_bic_vs_no_break",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "correct.benchmark_hold",
+   "printed": "0.012325",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "buy-and-hold benchmark cumulative return the assignment states",
+   "value": 0.012325,
+   "from": "designs:/correctness/benchmark_values/in_hold",
+   "format": "{:.6f}"
+  },
+  {
+   "id": "correct.benchmark_hold_nocost",
+   "printed": "0.012300",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "buy-and-hold benchmark under the zero-cost convention",
+   "value": 0.0123,
+   "from": "designs:/correctness/benchmark_values/in_hold_nocost",
+   "format": "{:.6f}"
+  },
+  {
+   "id": "correct.benchmark_sell",
+   "printed": "0.010236",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "the autograder's sell-on-last-day variant",
+   "value": 0.010236,
+   "from": "designs:/correctness/benchmark_values/in_sell_end",
+   "format": "{:.6f}"
+  },
+  {
+   "id": "correct.raw_first",
+   "printed": "42.8",
+   "where": [
+    "Section 4.3",
+    "Table 4"
+   ],
+   "value": 42.78455284552845,
+   "from": "designs:/correctness/per_term/Spring_2022/hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "correct.raw_last",
+   "printed": "79.0",
+   "where": [
+    "Section 4.3",
+    "Table 4"
+   ],
+   "value": 78.97838899803536,
+   "from": "designs:/correctness/per_term/Summer_2026/hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "correct.cond_first",
+   "printed": "58.3",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "accuracy among reports quoting at least one six-decimal figure",
+   "value": 58.262350936967636,
+   "from": "designs:/correctness/per_term/Spring_2022/hit_given_precision_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "correct.cond_last",
+   "printed": "89.2",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 89.23766816143498,
+   "from": "designs:/correctness/per_term/Summer_2026/hit_given_precision_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.tos_value",
+   "printed": "5.786100",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "the single correct optimal-strategy return every student must compute",
+   "value": 5.7861,
+   "from": "designs:/p6_correctness/values/tos",
+   "format": "{:.6f}"
+  },
+  {
+   "id": "p6.tos_first",
+   "printed": "55.7",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 55.674102812803106,
+   "from": "designs:/p6_correctness/per_term/Spring_2022/tos_hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.tos_flat_hi",
+   "printed": "62.4",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "highest term in the ten before the clause, which is the top of the flat band",
+   "value": 62.42138364779874,
+   "from": "designs:/p6_correctness/per_term/Summer_2023/tos_hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.tos_pre",
+   "printed": "60.6",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "last term before Project 8 gained the six-decimal clause",
+   "value": 60.608486789431545,
+   "from": "designs:/p6_correctness/per_term/Spring_2025/tos_hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.tos_post",
+   "printed": "67.1",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "first term with the clause in force",
+   "value": 67.1451355661882,
+   "from": "designs:/p6_correctness/per_term/Summer_2025/tos_hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.tos_last",
+   "printed": "86.2",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 86.19329388560158,
+   "from": "designs:/p6_correctness/per_term/Summer_2026/tos_hit_pct",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "p6.did_precision",
+   "printed": "+16.1",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "difference in differences on six-decimal reporting, P8 minus P6",
+   "value": 16.148954045968026,
+   "from": "(designs:/correctness/per_term/Summer_2025/six_decimal_pct - designs:/correctness/per_term/Spring_2025/six_decimal_pct) - (designs:/p6_correctness/per_term/Summer_2025/six_decimal_pct - designs:/p6_correctness/per_term/Spring_2025/six_decimal_pct)",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "p6.did_accuracy",
+   "printed": "+2.5",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "difference in differences on accuracy, P8 minus P6",
+   "value": 2.4927283099972044,
+   "from": "(designs:/correctness/per_term/Summer_2025/hit_pct - designs:/correctness/per_term/Spring_2025/hit_pct) - (designs:/p6_correctness/per_term/Summer_2025/tos_hit_pct - designs:/p6_correctness/per_term/Spring_2025/tos_hit_pct)",
+   "format": "{:+.1f}"
+  },
+  {
+   "id": "grade.p8_code_first",
+   "printed": "53.2",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "share at full marks on the code component, 2022, per cent",
+   "value": 53.2201903202835,
+   "from": "grades:/by_year/2022/P8_code",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "grade.p8_code_last",
+   "printed": "74.6",
+   "where": [
+    "Section 4.3"
+   ],
+   "value": 74.60182150163892,
+   "from": "grades:/by_year/2026/P8_code",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "share.stated_anchor_shared_last",
+   "printed": "100",
+   "where": [
+    "Section 4.3"
+   ],
+   "describes": "share of stated benchmark values also present in another report",
+   "value": 100.0,
+   "from": "designs:/dispersion/per_term/Summer_2026/anchor_share_shared",
+   "format": "{:.0f}",
+   "scale": 100
+  },
+  {
+   "id": "crowd.students_first",
+   "printed": "893",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 893,
+   "from": "designs:/crowd/per_term/Spring_2022/students",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.students_last",
+   "printed": "1,164",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 1164,
+   "from": "designs:/crowd/per_term/Spring_2026/students",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.eff_first",
+   "printed": "54.6",
+   "where": [
+    "Section 4.4",
+    "Table 4"
+   ],
+   "describes": "effective designs, inverse Simpson, Spring 2022",
+   "value": 54.593619497501194,
+   "from": "designs:/crowd/per_term/Spring_2022/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "crowd.eff_last",
+   "printed": "18.0",
+   "where": [
+    "Section 4.4",
+    "Table 4"
+   ],
+   "value": 17.981366954213673,
+   "from": "designs:/crowd/per_term/Spring_2026/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "crowd.eff_first_ci",
+   "printed": "[45.0, 59.2]",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": [
+    45.04038590931909,
+    59.150915829126376
+   ],
+   "from": "designs:/crowd/per_term/Spring_2022/bootstrap_ci/inverse_simpson",
+   "format": "[{:.1f}, {:.1f}]"
+  },
+  {
+   "id": "crowd.eff_last_ci",
+   "printed": "[15.6, 19.9]",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": [
+    15.574616866031683,
+    19.859427519581462
+   ],
+   "from": "designs:/crowd/per_term/Spring_2026/bootstrap_ci/inverse_simpson",
+   "format": "[{:.1f}, {:.1f}]"
+  },
+  {
+   "id": "crowd.eff_summer_first",
+   "printed": "65.4",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 65.43164114961053,
+   "from": "designs:/crowd/per_term/Summer_2022/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "crowd.eff_summer_last",
+   "printed": "14.4",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 14.35952902519167,
+   "from": "designs:/crowd/per_term/Summer_2026/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "crowd.eff_summer_drop",
+   "printed": "78",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 78.05415121354152,
+   "from": "100 * (1 - designs:/crowd/per_term/Summer_2026/inverse_simpson / designs:/crowd/per_term/Summer_2022/inverse_simpson)",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "crowd.distinct_first",
+   "printed": "304",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 304,
+   "from": "designs:/crowd/per_term/Spring_2022/distinct_baskets",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.distinct_last",
+   "printed": "292",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 292,
+   "from": "designs:/crowd/per_term/Spring_2026/distinct_baskets",
+   "format": "{:,}"
+  },
+  {
+   "id": "crowd.eff_peak",
+   "printed": "104.9",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "highest effective-design count in the window",
+   "value": 104.86577181208054,
+   "from": "designs:/crowd/per_term/Spring_2024/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "crowd.eff_pre_revision",
+   "printed": "54.9",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "effective designs in Spring 2025, the last term before the summer 2025 Project 6 revision",
+   "value": 54.857925912828215,
+   "from": "designs:/crowd/per_term/Spring_2025/inverse_simpson",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "design.named_min",
+   "printed": "5.05",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "smallest per-term mean number of named techniques per segmented Project 6 report",
+   "value": 5.0529875986471255,
+   "from": "min(designs:/design/Spring_2022/named_per_report, designs:/design/Summer_2022/named_per_report, designs:/design/Fall_2022/named_per_report, designs:/design/Spring_2023/named_per_report, designs:/design/Summer_2023/named_per_report, designs:/design/Fall_2023/named_per_report, designs:/design/Spring_2024/named_per_report, designs:/design/Summer_2024/named_per_report, designs:/design/Fall_2024/named_per_report, designs:/design/Spring_2025/named_per_report, designs:/design/Summer_2025/named_per_report, designs:/design/Fall_2025/named_per_report, designs:/design/Spring_2026/named_per_report, designs:/design/Summer_2026/named_per_report)",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "design.named_max",
+   "printed": "5.18",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "largest per-term mean number of named techniques per segmented Project 6 report",
+   "value": 5.175257731958763,
+   "from": "max(designs:/design/Spring_2022/named_per_report, designs:/design/Summer_2022/named_per_report, designs:/design/Fall_2022/named_per_report, designs:/design/Spring_2023/named_per_report, designs:/design/Summer_2023/named_per_report, designs:/design/Fall_2023/named_per_report, designs:/design/Spring_2024/named_per_report, designs:/design/Summer_2024/named_per_report, designs:/design/Fall_2024/named_per_report, designs:/design/Spring_2025/named_per_report, designs:/design/Summer_2025/named_per_report, designs:/design/Fall_2025/named_per_report, designs:/design/Spring_2026/named_per_report, designs:/design/Summer_2026/named_per_report)",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "amb.member_sharpe_first",
+   "printed": "0.949",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "mean Sharpe of an individual design, first spring cohort",
+   "value": 0.9487788519106266,
+   "from": "designs:/crowd/per_term/Spring_2022/mean_member_sharpe",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "amb.member_sharpe_last",
+   "printed": "0.793",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 0.7932018700931597,
+   "from": "designs:/crowd/per_term/Spring_2026/mean_member_sharpe",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "outcome.first",
+   "printed": "1.096",
+   "where": [
+    "Section 4.4",
+    "Table 4"
+   ],
+   "describes": "cohort result on the assignment's own task, Spring 2022",
+   "value": 1.0957145123849246,
+   "from": "designs:/crowd/per_term/Spring_2022/ensemble_sharpe",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "outcome.last",
+   "printed": "0.892",
+   "where": [
+    "Section 4.4",
+    "Table 4"
+   ],
+   "value": 0.8920420323723716,
+   "from": "designs:/crowd/per_term/Spring_2026/ensemble_sharpe",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "outcome.contrast",
+   "printed": "-0.204",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "spring 2026 minus spring 2022 ensemble Sharpe, from the mean paths over learner draws",
+   "value": -0.203672480012553,
+   "from": "designs:/crowd/spring_sharpe_contrast/late_minus_early",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "outcome.contrast_ci",
+   "printed": "[-0.258, -0.147]",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "95% interval for the spring contrast, resampling learner draws and students",
+   "value": [
+    -0.25849050309099586,
+    -0.14739924235901083
+   ],
+   "from": "designs:/crowd/spring_sharpe_contrast/percentile_95_ci",
+   "format": "[{:+.3f}, {:+.3f}]"
+  },
+  {
+   "id": "replay.single_min",
+   "printed": "-0.551",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "lowest spring contrast of one learner draw; context for the average, not a result",
+   "value": -0.5511860745622299,
+   "from": "designs:/replay_draws/per_draw/spring_contrast/min",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "replay.single_max",
+   "printed": "+0.021",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 0.020614592267469867,
+   "from": "designs:/replay_draws/per_draw/spring_contrast/max",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "outcome.pooled",
+   "printed": "-0.254",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "pooled 2026 minus pooled 2022 ensemble Sharpe on the assignment's stock",
+   "value": -0.25392616805580737,
+   "from": "designs:/robustness/by_symbol/JPM/ensemble_sharpe/difference",
+   "format": "{:+.3f}"
+  },
+  {
+   "id": "outcome.pooled_ci",
+   "printed": "[-0.311, -0.197]",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "95% interval for the pooled change, resampling learner draws and students",
+   "value": [
+    -0.3108482083264809,
+    -0.19720307421023678
+   ],
+   "from": "designs:/robustness/by_symbol/JPM/ensemble_sharpe/percentile_95_ci",
+   "format": "[{:+.3f}, {:+.3f}]"
+  },
+  {
+   "id": "amb.divratio_first",
+   "printed": "1.172",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "ratio of the weighted mean member volatility to the cohort's own",
+   "value": 1.1715273670916495,
+   "from": "designs:/crowd/per_term/Spring_2022/diversification_ratio",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "amb.divratio_last",
+   "printed": "1.137",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 1.1373765120907378,
+   "from": "designs:/crowd/per_term/Spring_2026/diversification_ratio",
+   "format": "{:.3f}"
+  },
+  {
+   "id": "law.breadth_first",
+   "printed": "1.37",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "independent-equivalent breadth, Spring 2022",
+   "value": 1.3657915730028052,
+   "from": "designs:/fundamental_law/independent_equivalent_breadth/0",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "law.breadth_last",
+   "printed": "1.29",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 1.290272989778062,
+   "from": "designs:/fundamental_law/independent_equivalent_breadth/1",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "law.ceiling_first",
+   "printed": "1.4",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "equicorrelation breadth ceiling in the first cohort",
+   "value": 1.3751775477337544,
+   "from": "1 / designs:/fundamental_law/mean_pairwise_correlation/0",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "law.ceiling_last",
+   "printed": "1.3",
+   "where": [
+    "Section 4.4"
+   ],
+   "describes": "equicorrelation breadth ceiling in the last cohort",
+   "value": 1.3127119862375383,
+   "from": "1 / designs:/fundamental_law/mean_pairwise_correlation/1",
+   "format": "{:.1f}"
+  },
+  {
+   "id": "law.rho_first",
+   "printed": "0.73",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 0.727178829852164,
+   "from": "designs:/fundamental_law/mean_pairwise_correlation/0",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "law.rho_last",
+   "printed": "0.76",
+   "where": [
+    "Section 4.4"
+   ],
+   "value": 0.761781724006478,
+   "from": "designs:/fundamental_law/mean_pairwise_correlation/1",
+   "format": "{:.2f}"
+  },
+  {
+   "id": "grade.rise_min",
+   "printed": "8",
+   "where": [
+    "Section 5"
+   ],
+   "describes": "smallest 2022-to-2026 rise in full-mark share across the six graded components",
+   "value": 8.124975988742033,
+   "from": "100 * min(grades:/by_year/2026/P1_report - grades:/by_year/2022/P1_report, grades:/by_year/2026/P3_code - grades:/by_year/2022/P3_code, grades:/by_year/2026/P3_report - grades:/by_year/2022/P3_report, grades:/by_year/2026/P6_report - grades:/by_year/2022/P6_report, grades:/by_year/2026/P8_code - grades:/by_year/2022/P8_code, grades:/by_year/2026/P8_report - grades:/by_year/2022/P8_report)",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "grade.rise_max",
+   "printed": "21",
+   "where": [
+    "Section 5"
+   ],
+   "describes": "largest 2022-to-2026 rise in full-mark share across the six graded components",
+   "value": 21.38163118135542,
+   "from": "100 * max(grades:/by_year/2026/P1_report - grades:/by_year/2022/P1_report, grades:/by_year/2026/P3_code - grades:/by_year/2022/P3_code, grades:/by_year/2026/P3_report - grades:/by_year/2022/P3_report, grades:/by_year/2026/P6_report - grades:/by_year/2022/P6_report, grades:/by_year/2026/P8_code - grades:/by_year/2022/P8_code, grades:/by_year/2026/P8_report - grades:/by_year/2022/P8_report)",
+   "format": "{:.0f}"
+  },
+  {
+   "id": "grade.p6_report_first",
+   "printed": "51.1",
+   "where": [
+    "Table 4"
+   ],
+   "describes": "share at full marks on the Project 6 report, 2022, per cent",
+   "value": 51.0523365354531,
+   "from": "grades:/by_year/2022/P6_report",
+   "format": "{:.1f}",
+   "scale": 100
+  },
+  {
+   "id": "grade.p6_report_last",
+   "printed": "59.2",
+   "where": [
+    "Table 4"
+   ],
+   "describes": "share at full marks on the Project 6 report, 2026, per cent",
+   "value": 59.17731252419514,
+   "from": "grades:/by_year/2026/P6_report",
+   "format": "{:.1f}",
+   "scale": 100
+  }
+ ],
+ "claims": [
+  {
+   "id": "alternatives declining",
+   "printed": "only one of the five alternatives declines from outside that near-zero band",
+   "where": [
+    "Section 4.4"
+   ],
+   "fact": "1 of 5 decline from a real base (JNJ)",
+   "data": "designs"
+  },
+  {
+   "id": "quantile alternatives declining",
+   "printed": "with quantile labels, one alternative declines from a profitable starting level",
+   "where": [
+    "Section 4.4"
+   ],
+   "fact": "1 of 5 quantile-label alternatives decline from a profitable base (AAPL)",
+   "data": "designs"
+  },
+  {
+   "id": "alternatives without an edge",
+   "printed": "four are unprofitable in both periods",
+   "where": [
+    "Section 4.4"
+   ],
+   "fact": "4 of 5 unprofitable in both periods (AAPL, JNJ, WMT, XOM)",
+   "data": "designs"
+  },
+  {
+   "id": "breadth magnitude",
+   "printed": "between one and two independent bets",
+   "where": [
+    "Section 4.4",
+    "Section 7"
+   ],
+   "fact": "breadth 1.37 and 1.29 lie between 1 and 2",
+   "data": "designs"
+  },
+  {
+   "id": "replay contrast uncertainty",
+   "printed": "contrast interval excludes zero",
+   "where": [
+    "Section 4.4"
+   ],
+   "fact": "replay contrast interval [-0.258, -0.147] excludes zero",
+   "data": "designs"
+  },
+  {
+   "id": "replay direction on the assignment's stock",
+   "printed": "all three estimates of the change are negative",
+   "where": [
+    "Section 4.4"
+   ],
+   "fact": "all 3 estimates on the assignment's stock are negative",
+   "data": "designs"
+  },
+  {
+   "id": "diversity peak term",
+   "printed": "in spring 2024",
+   "where": [
+    "Section 4.3",
+    "Section 4.4"
+   ],
+   "fact": "peak 104.9 at Spring_2024",
+   "data": "designs"
+  },
+  {
+   "id": "benchmark anchor",
+   "printed": "every stated accepted value also appears in another report",
+   "where": [
+    "Section 4.3"
+   ],
+   "fact": "every stated anchor is shared in all 14 terms",
+   "data": "designs"
+  },
+  {
+   "id": "control series shape",
+   "printed": "between 55.7% and 62.4% for ten terms",
+   "where": [
+    "Section 4.3"
+   ],
+   "fact": "flat within 55.7-62.4 for 10 terms, then 67.1 to 86.2",
+   "data": "designs"
+  },
+  {
+   "id": "designs all usable",
+   "printed": "none were dropped",
+   "where": [
+    "Section 3.10"
+   ],
+   "fact": "all 1499 designs produced a usable equity path",
+   "data": "designs"
+  },
+  {
+   "id": "convergence decomposition",
+   "printed": "roughly three quarters of",
+   "where": [
+    "Section 4.1"
+   ],
+   "fact": "within-term convergence carries 72% of the change",
+   "data": "corpus"
+  },
+  {
+   "id": "sparse markers",
+   "printed": "nine of the twelve candidate marker words",
+   "where": [
+    "Section 4.2"
+   ],
+   "fact": "9 of 12 candidate markers fall below the document floor",
+   "data": "corpus"
+  },
+  {
+   "id": "marker lexicon listed",
+   "printed": "| Candidate markers, at or above floor | `robust`, `leverage`, `showcase` | | Candidate markers, below floor | `delve`, `underscore`, `underscores`, `intricate`, `pivotal`, `seamless`, `meticulous`, `realm`, `testament` | | Domain controls | `portfolio`, `market`, `return`, `window`, `value`, `data` |",
+   "where": [
+    "Table 3"
+   ],
+   "fact": "3 ranked markers, 9 below-floor markers, and 6 controls named",
+   "data": "corpus"
+  },
+  {
+   "id": "specification clauses",
+   "printed": "six of them appear unchanged in every term",
+   "where": [
+    "Section 3.5"
+   ],
+   "fact": "6 of 7 clauses hold in all 14 checked terms",
+   "data": "spec"
+  },
+  {
+   "id": "specification exception",
+   "printed": "the last four terms",
+   "where": [
+    "Section 3.5",
+    "Section 4.3"
+   ],
+   "fact": "P8.precision present in 4 of 14 terms, the final 4",
+   "data": "spec"
+  },
+  {
+   "id": "specification coverage",
+   "printed": "identical word for word across all fourteen",
+   "where": [
+    "Section 3.5"
+   ],
+   "fact": "14 terms covered, 8 from files and 6 from the course site",
+   "data": "spec"
+  },
+  {
+   "id": "specification boundary",
+   "printed": "from spring 2024",
+   "where": [
+    "Section 3.5"
+   ],
+   "fact": "evidence changes hands after Fall_2023; first file-verified term is Spring_2024",
+   "data": "spec"
+  },
+  {
+   "id": "threshold sweep coverage",
+   "printed": "every single-threshold setting has a student-resampled 95% interval above zero",
+   "where": [
+    "Section 4.1"
+   ],
+   "fact": "all 7 single-threshold settings rise with intervals above zero",
+   "data": "sweep"
+  },
+  {
+   "id": "threshold sweep grid coverage",
+   "printed": "every combination also has an interval above zero",
+   "where": [
+    "Section 4.1"
+   ],
+   "fact": "all 16 combinations rise with intervals above zero",
+   "data": "sweep"
+  },
+  {
+   "id": "threshold sweep floor order",
+   "printed": "the difference is smaller at higher floors",
+   "where": [
+    "Section 4.1"
+   ],
+   "fact": "difference falls from +3.25 to +1.35 as the floor rises",
+   "data": "sweep"
+  }
+ ],
+ "literals": {
+  "1": "counting word in prose, not a measurement",
+  "2": "counting word in prose, not a measurement",
+  "3": "counting word in prose, not a measurement",
+  "4": "the four recurring projects the corpus covers",
+  "5": "n-gram span, a parameter of the measure rather than a result",
+  "6": "Project 6, named in the course specification",
+  "8": "Project 8, named in the course specification",
+  "12": "n-gram span",
+  "14": "consecutive terms in the study window, fixed by the design",
+  "95": "nominal coverage of every reported interval",
+  "1000": "denominator of the per-1,000-word typography rates",
+  "1,000": "denominator of the per-1,000-word typography rates",
+  "200": "resampling draws at each tested crowd size, a method parameter",
+  "0.25": "absolute Sharpe threshold used to mark a robustness base near zero",
+  "81,663": "corpus size reported by Lee et al. (2026), quoted from their paper",
+  "4,820": "corpus size reported by Mak and Walasek (2025), quoted from their paper",
+  "13": "percentage-point grade shift reported by Chirikov (2026)",
+  "0.266": "F1 reported by Buckingham Shum et al. (2017) for a different task",
+  "17": "documents in the one residual identity leak, from the scrub record rather than from a results artifact"
+ },
+ "figures": [
+  {
+   "figure": 1,
+   "file": "prose.png",
+   "in": "Section 4.1",
+   "drawn_by": "figures.py:figure_1_prose",
+   "caption": "Excess $n$-gram overlap by term at three span lengths, with cell-based 95% intervals. The absolute increase is largest at five-word spans and smaller at eight and twelve. The measure does not identify whether shared phrasing came from instruction, editing, copying or another common source. Individual terms are noisy; the trend across the window carries the result.",
+   "published_pixels_sha256": "27eed7d5ca3f4a9114912f773a2a2d7682d1278456497315a7a5884654ac5013",
+   "reads": [
+    "designs:/prose_significance/12gram/excess_by_term/*",
+    "designs:/prose_significance/12gram/permutation_p",
+    "designs:/prose_significance/12gram/post_minus_pre",
+    "designs:/prose_significance/12gram/standard_error_by_term/*",
+    "designs:/prose_significance/5gram/excess_by_term/*",
+    "designs:/prose_significance/5gram/permutation_p",
+    "designs:/prose_significance/5gram/post_minus_pre",
+    "designs:/prose_significance/5gram/standard_error_by_term/*",
+    "designs:/prose_significance/8gram/excess_by_term/*",
+    "designs:/prose_significance/8gram/permutation_p",
+    "designs:/prose_significance/8gram/post_minus_pre",
+    "designs:/prose_significance/8gram/standard_error_by_term/*",
+    "designs:/terms/*"
+   ]
+  },
+  {
+   "figure": 2,
+   "file": "convergence_features.png",
+   "in": "Section 4.1",
+   "drawn_by": "figures.py:figure_2_features",
+   "caption": "Three document features, each plotted as within-term sharing, meaning sharing inside the same cohort, against its cross-term control, meaning other cohorts of the same project. Absolute sharing falls for citations and sentences, as does the control, and faster for citations, so excess rises for citations while falling for headings.",
+   "published_pixels_sha256": "678d38ab6dccfcf24a6e48eb679b5825b5366832a2637c07cd659896a92f6158",
+   "reads": [
+    "corpus:/features/citation",
+    "corpus:/features/citation/by_term/*",
+    "corpus:/features/citation/by_term/*/cross_term",
+    "corpus:/features/citation/by_term/*/term",
+    "corpus:/features/citation/by_term/*/within",
+    "corpus:/features/heading",
+    "corpus:/features/heading/by_term/*",
+    "corpus:/features/heading/by_term/*/cross_term",
+    "corpus:/features/heading/by_term/*/term",
+    "corpus:/features/heading/by_term/*/within",
+    "corpus:/features/sentence",
+    "corpus:/features/sentence/by_term/*",
+    "corpus:/features/sentence/by_term/*/cross_term",
+    "corpus:/features/sentence/by_term/*/term",
+    "corpus:/features/sentence/by_term/*/within"
+   ]
+  },
+  {
+   "figure": 3,
+   "file": "design.png",
+   "in": "Section 4.3",
+   "drawn_by": "figures.py:figure_3_design",
+   "caption": "Declared technique use by term (left), exercise of the two free choices the specification leaves open (center), and extraction health, which must be flat for the other two panels to be interpretable (right).",
+   "published_pixels_sha256": "b3fdfb54648b952973801671356785c8ea6edbebd104fa8e0ec17fae7fffc267",
+   "reads": [
+    "designs:/design/{term}",
+    "designs:/design/{term}/canonical_pct/cci",
+    "designs:/design/{term}/canonical_pct/macd",
+    "designs:/design/{term}/canonical_pct/rsi",
+    "designs:/design/{term}/canonical_pct/sma",
+    "designs:/design/{term}/composite_pct",
+    "designs:/design/{term}/free_slot_pct",
+    "designs:/design/{term}/named_per_report",
+    "designs:/design/{term}/segmented_pct",
+    "designs:/design/{term}/unnamed_pct",
+    "designs:/terms/*"
+   ]
+  },
+  {
+   "figure": 4,
+   "file": "crowd.png",
+   "in": "Section 4.4",
+   "drawn_by": "figures.py:figure_4_crowd",
+   "caption": "Effective distinct designs (top left), mean pairwise correlation between members (top right), the crowd result on the assignment's own out-of-sample test (bottom left) and cohort size (bottom right), by term. Bands are 95% intervals; the correlation has none, because resampling the learner draws adds noise that lowers it.",
+   "published_pixels_sha256": "56aa36b8977bc78c765c8ef05214acaa5320f72a7d14d6bf89fdaf35c9727318",
+   "reads": [
+    "designs:/crowd/learner_draws",
+    "designs:/crowd/per_term/{term}",
+    "designs:/crowd/per_term/{term}/bootstrap_ci/ensemble_sharpe/*",
+    "designs:/crowd/per_term/{term}/bootstrap_ci/inverse_simpson/*",
+    "designs:/crowd/per_term/{term}/ensemble_sharpe",
+    "designs:/crowd/per_term/{term}/inverse_simpson",
+    "designs:/crowd/per_term/{term}/mean_pairwise_correlation",
+    "designs:/crowd/per_term/{term}/students"
+   ]
+  },
+  {
+   "figure": 5,
+   "file": "robustness.png",
+   "in": "Section 4.4",
+   "drawn_by": "figures.py:figure_5_robustness",
+   "caption": "Absolute change in crowd Sharpe, the mean of the two 2026 terms minus the mean of the three 2022 terms, for six instruments and two labeling schemes. Paths are means over learner draws; whiskers are 95% intervals. Negative bars are declines; the directions are mixed across instruments.",
+   "published_pixels_sha256": "1ad11a9fd8835a92702663c69ad539f70b4308ad5db704e7581b90c7a2af4077",
+   "reads": [
+    "designs:/robustness/by_symbol/AAPL",
+    "designs:/robustness/by_symbol/AAPL/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/AAPL/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol/JNJ",
+    "designs:/robustness/by_symbol/JNJ/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/JNJ/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol/JPM",
+    "designs:/robustness/by_symbol/JPM/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/JPM/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol/MSFT",
+    "designs:/robustness/by_symbol/MSFT/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/MSFT/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol/WMT",
+    "designs:/robustness/by_symbol/WMT/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/WMT/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol/XOM",
+    "designs:/robustness/by_symbol/XOM/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol/XOM/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/AAPL",
+    "designs:/robustness/by_symbol_quantile_labels/AAPL/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/AAPL/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/JNJ",
+    "designs:/robustness/by_symbol_quantile_labels/JNJ/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/JNJ/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/JPM",
+    "designs:/robustness/by_symbol_quantile_labels/JPM/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/JPM/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/MSFT",
+    "designs:/robustness/by_symbol_quantile_labels/MSFT/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/MSFT/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/WMT",
+    "designs:/robustness/by_symbol_quantile_labels/WMT/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/WMT/ensemble_sharpe/percentile_95_ci/*",
+    "designs:/robustness/by_symbol_quantile_labels/XOM",
+    "designs:/robustness/by_symbol_quantile_labels/XOM/ensemble_sharpe/difference",
+    "designs:/robustness/by_symbol_quantile_labels/XOM/ensemble_sharpe/percentile_95_ci/*"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "table": 1,
+   "caption": "Disposition of every document record in the submission archive. Each document lands in exactly one state. The four usable routes differ only in how the text was recovered; all four enter the analysis."
+  },
+  {
+   "table": 2,
+   "caption": "Audit of what the course held constant. The first seven rows are the core choice and benchmark rules: six stayed fixed and the six-decimal requirement changed. The next four rows disclose surrounding prompt and rubric revisions. Rules were checked in issued files for the eight most recent terms and public course pages for the six earlier ones; course-level rows are the teaching staff's record."
+  },
+  {
+   "table": 3,
+   "caption": "Candidate marker words and domain controls evaluated in [sec:not-happen], grouped by whether the word appears in at least 50 combined 2022 and 2026 reports."
+  },
+  {
+   "table": 4,
+   "caption": "Headline contrasts. Rows compare the 2022 cohorts with the 2026 cohorts, except ^a^ spring 2022 against spring 2026 and ^b^ the first term against the last."
+  }
+ ],
+ "data": {
+  "corpus": {
+   "meta": {
+    "text_layer_documents": 52715,
+    "parameters": {
+     "seed": 13,
+     "cell_sample": 400,
+     "min_sharing_docs": 3,
+     "boilerplate_share": 0.5,
+     "min_sentence_words": 12
+    }
+   },
+   "corpus": {
+    "words": 86942642,
+    "median_words": 1492
+   },
+   "students": {
+    "distinct": 15238,
+    "documents_per_student": {
+     "4": 11207
+    },
+    "repeat_students": 876,
+    "repeat_documents": 4838,
+    "identical_text_across_terms": 189
+   },
+   "dispositions": {
+    "counts": {
+     "clean": 50720,
+     "ocr_no_text_layer": 2614,
+     "excluded_not_a_report": 238,
+     "ocr_fallback": 203,
+     "repaired_ocr_map": 2272,
+     "excluded_unreadable": 144,
+     "failed_download": 1,
+     "failed_extract": 10
+    },
+    "manifest_rows": 56202,
+    "eligible": 55809
+   },
+   "convergence": {
+    "5": {
+     "within_by_year": {
+      "2022": 0.07410203376672203,
+      "2023": 0.07394796943945237,
+      "2024": 0.08255806413546307,
+      "2025": 0.07816082977059252,
+      "2026": 0.09342372543987287
+     },
+     "cross_term_by_year": {
+      "2022": 0.07140769546404017,
+      "2026": 0.06388635922417644
+     }
+    },
+    "8": {
+     "within_by_year": {
+      "2022": 0.011702709831598938,
+      "2026": 0.016279936861367923
+     }
+    },
+    "12": {
+     "within_by_year": {
+      "2022": 0.0008716718294717446,
+      "2026": 0.0013081372131820087
+     }
+    },
+    "variants": {
+     "text_layer_only": {
+      "excess_by_year": {
+       "2022": 0.0036420296639170977,
+       "2026": 0.02708494980579174
+      }
+     }
+    }
+   },
+   "distribution": {
+    "movement_2022_to_2026": {
+     "2": {
+      "ratio": 1.2606837606837606
+     },
+     "3": {
+      "ratio": 1.2925359437136739
+     },
+     "6": {
+      "ratio": 0.7935120722855873
+     }
+    }
+   },
+   "features": {
+    "sentence": {
+     "by_term": [
+      {
+       "term": "Spring_2022",
+       "within": 0.01777012150498059,
+       "cross_term": 0.01879919205520848
+      },
+      {
+       "term": "Summer_2022",
+       "within": 0.01781057225393073,
+       "cross_term": 0.018038966571769666
+      },
+      {
+       "term": "Fall_2022",
+       "within": 0.018377503517736926,
+       "cross_term": 0.01622069891652279
+      },
+      {
+       "term": "Spring_2023",
+       "within": 0.01659207468472136,
+       "cross_term": 0.011817847478979524
+      },
+      {
+       "term": "Summer_2023",
+       "within": 0.015429660779760811,
+       "cross_term": 0.01646846822716654
+      },
+      {
+       "term": "Fall_2023",
+       "within": 0.010687079779923147,
+       "cross_term": 0.011629174800771094
+      },
+      {
+       "term": "Spring_2024",
+       "within": 0.008361577679676557,
+       "cross_term": 0.008970444966514871
+      },
+      {
+       "term": "Summer_2024",
+       "within": 0.010371194535982451,
+       "cross_term": 0.008865885234779814
+      },
+      {
+       "term": "Fall_2024",
+       "within": 0.009646256517995848,
+       "cross_term": 0.005853171878082338
+      },
+      {
+       "term": "Spring_2025",
+       "within": 0.00892847040225475,
+       "cross_term": 0.0056070905612470405
+      },
+      {
+       "term": "Summer_2025",
+       "within": 0.006710158401876238,
+       "cross_term": 0.006137464565182058
+      },
+      {
+       "term": "Fall_2025",
+       "within": 0.0068760661396336424,
+       "cross_term": 0.00519677476608176
+      },
+      {
+       "term": "Spring_2026",
+       "within": 0.00478798579154004,
+       "cross_term": 0.003820190025354129
+      },
+      {
+       "term": "Summer_2026",
+       "within": 0.005370776774971299,
+       "cross_term": 0.003731591979545928
+      }
+     ],
+     "within_by_year": {
+      "2022": 0.017986065758882747,
+      "2026": 0.00507938128325567
+     }
+    },
+    "citation": {
+     "by_term": [
+      {
+       "term": "Spring_2022",
+       "within": 0.6711571764823173,
+       "cross_term": 0.6475796296987252,
+       "excess": 0.02357754678359214
+      },
+      {
+       "term": "Summer_2022",
+       "within": 0.6535827784812279,
+       "cross_term": 0.6479231852941452,
+       "excess": 0.0056595931870827565
+      },
+      {
+       "term": "Fall_2022",
+       "within": 0.6647954267238833,
+       "cross_term": 0.6290777641789593,
+       "excess": 0.03571766254492392
+      },
+      {
+       "term": "Spring_2023",
+       "within": 0.624597109501947,
+       "cross_term": 0.6170813690426176
+      },
+      {
+       "term": "Summer_2023",
+       "within": 0.6085442407066426,
+       "cross_term": 0.6009488271472184
+      },
+      {
+       "term": "Fall_2023",
+       "within": 0.6006600777699119,
+       "cross_term": 0.5130377874121558
+      },
+      {
+       "term": "Spring_2024",
+       "within": 0.61554309400767,
+       "cross_term": 0.579727656078801
+      },
+      {
+       "term": "Summer_2024",
+       "within": 0.5787706648653854,
+       "cross_term": 0.5667566683877685
+      },
+      {
+       "term": "Fall_2024",
+       "within": 0.6142061008321847,
+       "cross_term": 0.5133329165043434
+      },
+      {
+       "term": "Spring_2025",
+       "within": 0.6169203651252388,
+       "cross_term": 0.5611045522373828
+      },
+      {
+       "term": "Summer_2025",
+       "within": 0.5622143100715179,
+       "cross_term": 0.4542185075013242
+      },
+      {
+       "term": "Fall_2025",
+       "within": 0.5842149792536286,
+       "cross_term": 0.5318253543094021
+      },
+      {
+       "term": "Spring_2026",
+       "within": 0.6008755673097065,
+       "cross_term": 0.49166506383615494,
+       "excess": 0.10921050347355155
+      },
+      {
+       "term": "Summer_2026",
+       "within": 0.570823977755914,
+       "cross_term": 0.4012122350587255,
+       "excess": 0.16961174269718848
+      }
+     ]
+    },
+    "heading": {
+     "by_term": [
+      {
+       "term": "Spring_2022",
+       "within": 0.4755154465909858,
+       "cross_term": 0.4856366551965783,
+       "excess": -0.010121208605592458
+      },
+      {
+       "term": "Summer_2022",
+       "within": 0.4814429855767629,
+       "cross_term": 0.446567434493037,
+       "excess": 0.03487555108372592
+      },
+      {
+       "term": "Fall_2022",
+       "within": 0.4828958107801149,
+       "cross_term": 0.419666222844831,
+       "excess": 0.06322958793528388
+      },
+      {
+       "term": "Spring_2023",
+       "within": 0.49956206868934766,
+       "cross_term": 0.4250473243368303
+      },
+      {
+       "term": "Summer_2023",
+       "within": 0.4917419751294298,
+       "cross_term": 0.4841956358154031
+      },
+      {
+       "term": "Fall_2023",
+       "within": 0.48179328181779346,
+       "cross_term": 0.45795118110707955
+      },
+      {
+       "term": "Spring_2024",
+       "within": 0.4722451854924533,
+       "cross_term": 0.4905404035575941
+      },
+      {
+       "term": "Summer_2024",
+       "within": 0.5024693773878788,
+       "cross_term": 0.488508376538728
+      },
+      {
+       "term": "Fall_2024",
+       "within": 0.4403309900445812,
+       "cross_term": 0.45840853499800416
+      },
+      {
+       "term": "Spring_2025",
+       "within": 0.4530357695556808,
+       "cross_term": 0.4811062354926415
+      },
+      {
+       "term": "Summer_2025",
+       "within": 0.49548637998364575,
+       "cross_term": 0.4162593451205772
+      },
+      {
+       "term": "Fall_2025",
+       "within": 0.4208749913852987,
+       "cross_term": 0.45759683353733793
+      },
+      {
+       "term": "Spring_2026",
+       "within": 0.4254519845406919,
+       "cross_term": 0.5191646434352927,
+       "excess": -0.09371265889460079
+      },
+      {
+       "term": "Summer_2026",
+       "within": 0.42555869959827364,
+       "cross_term": 0.49854684990074244,
+       "excess": -0.0729881503024688
+      }
+     ]
+    }
+   },
+   "citations": {
+    "top10_by_year": {
+     "2022": 0.4411111111111111,
+     "2026": 0.3454166666666667
+    }
+   },
+   "vocabulary": {
+    "word_entropy_by_year": {
+     "2022": 8.425739831083712,
+     "2026": 8.689900871262147
+    }
+   },
+   "lexicon": {
+    "min_documents": 50,
+    "marker_ranks": [
+     {
+      "word": "delve",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "underscore",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "underscores",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "intricate",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "pivotal",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "seamless",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "robust",
+      "ratio": 2.276276315019892,
+      "control": false
+     },
+     {
+      "word": "leverage",
+      "control": false
+     },
+     {
+      "word": "showcase",
+      "control": false
+     },
+     {
+      "word": "meticulous",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "realm",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "testament",
+      "below_floor": true,
+      "control": false
+     },
+     {
+      "word": "portfolio",
+      "control": true
+     },
+     {
+      "word": "market",
+      "ratio": 2.004213507382978,
+      "control": true
+     },
+     {
+      "word": "return",
+      "control": true
+     },
+     {
+      "word": "window",
+      "control": true
+     },
+     {
+      "word": "value",
+      "control": true
+     },
+     {
+      "word": "data",
+      "control": true
+     }
+    ]
+   },
+   "identifier_risk": {
+    "flagged_total": 8
+   }
+  },
+  "designs": {
+   "terms": [
+    "Spring_2022",
+    "Summer_2022",
+    "Fall_2022",
+    "Spring_2023",
+    "Summer_2023",
+    "Fall_2023",
+    "Spring_2024",
+    "Summer_2024",
+    "Fall_2024",
+    "Spring_2025",
+    "Summer_2025",
+    "Fall_2025",
+    "Spring_2026",
+    "Summer_2026"
+   ],
+   "prose_significance": {
+    "5gram": {
+     "excess_by_term": [
+      0.3026,
+      0.1933,
+      0.3123,
+      0.6044,
+      -0.3357,
+      0.4246,
+      0.6913,
+      1.1281,
+      1.1801,
+      1.003,
+      1.0027,
+      0.7362,
+      2.3464,
+      3.5611
+     ],
+     "standard_error_by_term": [
+      0.2742,
+      0.5157,
+      0.0544,
+      0.1546,
+      0.5113,
+      0.2553,
+      0.2825,
+      0.211,
+      0.3945,
+      0.3518,
+      0.5876,
+      0.2806,
+      0.3633,
+      0.3722
+     ],
+     "slope_per_term": 0.18031438747890324,
+     "pre_mean": 0.2694338302681855,
+     "post_mean": 2.9537366215696417,
+     "post_minus_pre": 2.684302791301456,
+     "permutation_p": 0.00019998000199980003,
+     "permutations": 10000
+    },
+    "8gram": {
+     "excess_by_term": [
+      0.0412,
+      0.0428,
+      0.2252,
+      0.145,
+      -0.0973,
+      0.1972,
+      0.22,
+      0.4178,
+      0.3359,
+      0.2616,
+      0.3281,
+      0.23,
+      0.7174,
+      0.8463
+     ],
+     "standard_error_by_term": [
+      0.1056,
+      0.1045,
+      0.1623,
+      0.0458,
+      0.1481,
+      0.0619,
+      0.0528,
+      0.1502,
+      0.1166,
+      0.1255,
+      0.1365,
+      0.0489,
+      0.113,
+      0.1069
+     ],
+     "post_minus_pre": 0.6787678632936798,
+     "permutation_p": 0.00029997000299970003
+    },
+    "12gram": {
+     "excess_by_term": [
+      -0.0139,
+      0.0274,
+      0.0819,
+      0.0453,
+      0.0068,
+      0.0173,
+      0.0445,
+      0.1313,
+      0.0396,
+      0.0592,
+      0.0375,
+      0.048,
+      0.1192,
+      0.1191
+     ],
+     "standard_error_by_term": [
+      0.0307,
+      0.0274,
+      0.058,
+      0.0327,
+      0.0172,
+      0.01,
+      0.0187,
+      0.0623,
+      0.0213,
+      0.0484,
+      0.0375,
+      0.0284,
+      0.0461,
+      0.0417
+     ],
+     "post_minus_pre": 0.08730534542166846,
+     "permutation_p": 0.0321967803219678
+    },
+    "spec_filtered": {
+     "post_minus_pre": 2.5349706376065955
+    },
+    "by_project": {
+     "Project_1": {
+      "post_minus_pre": 2.8859298179005064
+     },
+     "Project_3": {
+      "post_minus_pre": 2.3208615170596616
+     },
+     "Project_6": {
+      "post_minus_pre": 2.554272753553593
+     },
+     "Project_8": {
+      "post_minus_pre": 2.976147076692064
+     }
+    },
+    "spec_filtered_by_project": {
+     "Project_1": {
+      "post_minus_pre": 2.1824705459604834
+     },
+     "Project_3": {
+      "post_minus_pre": 2.715518839495721
+     },
+     "Project_6": {
+      "post_minus_pre": 2.4549984009075776
+     },
+     "Project_8": {
+      "post_minus_pre": 2.7868947640625996
+     }
+    },
+    "without_project_1": {
+     "post_minus_pre": 2.6170937824351066
+    },
+    "without_project_3": {
+     "post_minus_pre": 2.8054498827153878
+    },
+    "without_project_6": {
+     "post_minus_pre": 2.7276461372174103
+    },
+    "without_project_8": {
+     "post_minus_pre": 2.5870213628379206
+    }
+   },
+   "prose_cluster_bootstrap": {
+    "slope_ci": [
+     0.14677794833034374,
+     0.21190877758627233
+    ],
+    "pre_post": {
+     "post_minus_pre_ci": [
+      2.233006847281167,
+      3.148202672810266
+     ]
+    },
+    "through_spring_2025": {
+     "slope_per_term": 0.11097178867495343,
+     "slope_ci": [
+      0.06365597620190223,
+      0.15777196921157907
+     ],
+     "permutation_p": 0.021497850214978503
+    },
+    "late_window": {
+     "Summer_2025": 1.0026794245931934,
+     "Fall_2025": 0.736227562570621,
+     "Spring_2026": 2.3464025442605507,
+     "Summer_2026": 3.5610706988787335
+    },
+    "replicates": 2000
+   },
+   "verbatim_context": {
+    "by_year": {
+     "2022": {
+      "cross_term": 0.017686285847833647,
+      "excess": 0.00029977991104910076
+     },
+     "2026": {
+      "cross_term": 0.003775891002450029,
+      "excess": 0.001303490280805641
+     }
+    }
+   },
+   "changepoints": {
+    "series": {
+     "sma_share": {
+      "preferred_model": "no_break",
+      "best_delta_bic": -2.7292191555517604,
+      "trend": {
+       "t_statistic": -9.013880364112499
+      }
+     },
+     "rsi_share": {
+      "models": {
+       "step": {
+        "changepoint_term": "Summer_2023"
+       }
+      },
+      "best_delta_bic": 3.63141661539953,
+      "trend": {
+       "t_statistic": 10.239250138220577
+      }
+     },
+     "free_slot_exercise": {
+      "models": {
+       "slope": {
+        "changepoint_term": "Spring_2024",
+        "delta_bic_vs_no_break": 2.407859521398194
+       },
+       "step": {
+        "changepoint_term": "Summer_2024",
+        "delta_bic_vs_no_break": 2.7463186020465287
+       }
+      }
+     },
+     "ngram5_excess": {
+      "changepoint_term": "Summer_2025",
+      "best_delta_bic": 6.601787443867265
+     }
+    },
+    "bootstrap_reps": 2000
+   },
+   "design": {
+    "Spring_2022": {
+     "segmented_pct": 86.6149369544132,
+     "named_per_report": 5.058230683090706,
+     "unnamed_pct": 3.5447362801622893,
+     "canonical_pct": {
+      "bollinger": 90.03359462486003,
+      "sma": 68.75699888017917,
+      "macd": 55.87905935050392,
+      "rsi": 30.123180291153414,
+      "cci": 26.539753639417693
+     },
+     "free_slot_pct": 9.854423292273236,
+     "composite_pct": 15.117581187010078
+    },
+    "Summer_2022": {
+     "segmented_pct": 88.13131313131314,
+     "named_per_report": 5.144699140401146,
+     "unnamed_pct": 4.11214953271028,
+     "canonical_pct": {
+      "sma": 63.18051575931232,
+      "macd": 53.72492836676218,
+      "rsi": 30.515759312320917,
+      "cci": 22.77936962750716
+     },
+     "free_slot_pct": 9.885386819484241,
+     "composite_pct": 7.306590257879656
+    },
+    "Fall_2022": {
+     "segmented_pct": 88.21621621621621,
+     "named_per_report": 5.147058823529412,
+     "unnamed_pct": 3.4260749597608644,
+     "canonical_pct": {
+      "sma": 71.07843137254902,
+      "macd": 49.1421568627451,
+      "rsi": 28.79901960784314,
+      "cci": 30.88235294117647
+     },
+     "free_slot_pct": 11.27450980392157,
+     "composite_pct": 10.784313725490197
+    },
+    "Spring_2023": {
+     "segmented_pct": 88.87775551102204,
+     "named_per_report": 5.0529875986471255,
+     "unnamed_pct": 3.0709342560553634,
+     "canonical_pct": {
+      "sma": 68.88387824126268,
+      "macd": 44.53213077790304,
+      "rsi": 33.14543404735062,
+      "cci": 36.076662908680944
+     },
+     "free_slot_pct": 11.386696730552424,
+     "composite_pct": 14.205186020293123
+    },
+    "Summer_2023": {
+     "segmented_pct": 86.47798742138365,
+     "named_per_report": 5.125454545454545,
+     "unnamed_pct": 3.326474622770919,
+     "canonical_pct": {
+      "sma": 61.09090909090909,
+      "macd": 46.72727272727273,
+      "rsi": 41.45454545454545,
+      "cci": 34.36363636363637
+     },
+     "free_slot_pct": 12.181818181818182,
+     "composite_pct": 11.272727272727273
+    },
+    "Fall_2023": {
+     "segmented_pct": 88.93280632411067,
+     "named_per_report": 5.131111111111111,
+     "unnamed_pct": 5.73586446213513,
+     "canonical_pct": {
+      "sma": 51.22222222222222,
+      "macd": 54.55555555555556,
+      "rsi": 52.55555555555556,
+      "cci": 41.666666666666664
+     },
+     "free_slot_pct": 9.666666666666666,
+     "composite_pct": 15.11111111111111
+    },
+    "Spring_2024": {
+     "segmented_pct": 87.76328986960883,
+     "named_per_report": 5.089142857142857,
+     "unnamed_pct": 4.2159604215960425,
+     "canonical_pct": {
+      "sma": 57.142857142857146,
+      "macd": 56.22857142857143,
+      "rsi": 48.68571428571428,
+      "cci": 31.2
+     },
+     "free_slot_pct": 13.028571428571428,
+     "composite_pct": 16.114285714285714
+    },
+    "Summer_2024": {
+     "segmented_pct": 86.60436137071652,
+     "named_per_report": 5.091726618705036,
+     "unnamed_pct": 3.641933287950987,
+     "canonical_pct": {
+      "sma": 53.9568345323741,
+      "macd": 63.30935251798561,
+      "rsi": 57.194244604316545,
+      "cci": 30.39568345323741
+     },
+     "free_slot_pct": 11.151079136690647,
+     "composite_pct": 14.028776978417266
+    },
+    "Fall_2024": {
+     "segmented_pct": 87.85656071719642,
+     "named_per_report": 5.139146567717996,
+     "unnamed_pct": 3.752605976372481,
+     "canonical_pct": {
+      "sma": 54.73098330241187,
+      "macd": 60.01855287569573,
+      "rsi": 50.0,
+      "cci": 31.354359925788497
+     },
+     "free_slot_pct": 8.348794063079778,
+     "composite_pct": 10.296846011131725
+    },
+    "Spring_2025": {
+     "segmented_pct": 89.19135308246597,
+     "named_per_report": 5.144524236983842,
+     "unnamed_pct": 3.7292121619351586,
+     "canonical_pct": {
+      "sma": 51.34649910233393,
+      "macd": 64.18312387791741,
+      "rsi": 56.46319569120287,
+      "cci": 40.93357271095152
+     },
+     "free_slot_pct": 7.63016157989228,
+     "composite_pct": 10.59245960502693
+    },
+    "Summer_2025": {
+     "segmented_pct": 85.64593301435407,
+     "named_per_report": 5.1527001862197395,
+     "unnamed_pct": 3.6895231465367213,
+     "canonical_pct": {
+      "sma": 40.968342644320295,
+      "macd": 70.76350093109869,
+      "rsi": 63.687150837988824,
+      "cci": 30.91247672253259
+     },
+     "free_slot_pct": 7.635009310986964,
+     "composite_pct": 10.614525139664805
+    },
+    "Fall_2025": {
+     "segmented_pct": 85.35394629780309,
+     "named_per_report": 5.15443279313632,
+     "unnamed_pct": 3.790035587188612,
+     "canonical_pct": {
+      "sma": 41.94470924690181,
+      "macd": 69.01811248808389,
+      "rsi": 63.39370829361297,
+      "cci": 40.705433746425165
+     },
+     "free_slot_pct": 9.151572926596758,
+     "composite_pct": 11.05815061963775
+    },
+    "Spring_2026": {
+     "segmented_pct": 86.93054518297237,
+     "named_per_report": 5.175257731958763,
+     "unnamed_pct": 3.0107873128320723,
+     "canonical_pct": {
+      "sma": 41.23711340206186,
+      "macd": 75.34364261168385,
+      "rsi": 61.34020618556701,
+      "cci": 40.63573883161512
+     },
+     "free_slot_pct": 6.529209621993127,
+     "composite_pct": 5.670103092783505
+    },
+    "Summer_2026": {
+     "segmented_pct": 90.33530571992111,
+     "named_per_report": 5.104803493449782,
+     "unnamed_pct": 2.826267664172901,
+     "canonical_pct": {
+      "bollinger": 90.39301310043668,
+      "sma": 31.65938864628821,
+      "macd": 75.9825327510917,
+      "rsi": 65.50218340611353,
+      "cci": 45.633187772925766
+     },
+     "free_slot_pct": 5.895196506550218,
+     "composite_pct": 6.331877729257642
+    },
+    "pooled_free_slot": {
+     "pre": {
+      "pct": 10.344827586206897,
+      "ci": [
+       9.19069078422419,
+       11.625342919524742
+      ]
+     },
+     "post": {
+      "pct": 6.350184956843403,
+      "ci": [
+       5.263447622764443,
+       7.643197157391264
+      ]
+     }
+    }
+   },
+   "extraction_validation": {
+    "reports_scored": 33,
+    "exact_set_matches": 26,
+    "human_marked_unusable": 8,
+    "left_uncoded": 1,
+    "true_positives": 158,
+    "false_positives": 8,
+    "false_negatives": 6,
+    "precision": 0.9518072289156626,
+    "recall": 0.9634146341463414,
+    "f1": 0.9575757575757576
+   },
+   "triangulation": {
+    "project_6": {
+     "Spring_2022": {
+      "rsi_exceeds_sma_pct": 24.92725509214355
+     },
+     "Summer_2026": {
+      "rsi_exceeds_sma_pct": 61.93293885601578
+     }
+    },
+    "project_8": {
+     "Spring_2022": {
+      "rsi_exceeds_sma_pct": 25.304878048780488
+     },
+     "Summer_2026": {
+      "rsi_exceeds_sma_pct": 61.10019646365422
+     }
+    }
+   },
+   "correctness": {
+    "per_term": {
+     "Spring_2022": {
+      "hit_pct": 42.78455284552845,
+      "hit_given_precision_pct": 58.262350936967636
+     },
+     "Spring_2025": {
+      "hit_pct": 42.21854304635762,
+      "six_decimal_pct": 50.413907284768214
+     },
+     "Summer_2025": {
+      "hit_pct": 51.24792013311148,
+      "six_decimal_pct": 70.38269550748753
+     },
+     "Summer_2026": {
+      "hit_pct": 78.97838899803536,
+      "hit_given_precision_pct": 89.23766816143498
+     }
+    },
+    "benchmark_values": {
+     "in_hold": 0.012325,
+     "in_hold_nocost": 0.0123,
+     "in_sell_end": 0.010236
+    }
+   },
+   "p6_correctness": {
+    "per_term": {
+     "Spring_2022": {
+      "tos_hit_pct": 55.674102812803106
+     },
+     "Summer_2022": {
+      "tos_hit_pct": 62.37373737373738
+     },
+     "Fall_2022": {
+      "tos_hit_pct": 59.67567567567568
+     },
+     "Spring_2023": {
+      "tos_hit_pct": 56.91382765531062
+     },
+     "Summer_2023": {
+      "tos_hit_pct": 62.42138364779874
+     },
+     "Fall_2023": {
+      "tos_hit_pct": 59.58498023715415
+     },
+     "Spring_2024": {
+      "tos_hit_pct": 60.682046138415245
+     },
+     "Summer_2024": {
+      "tos_hit_pct": 58.87850467289719
+     },
+     "Fall_2024": {
+      "tos_hit_pct": 56.56071719641402
+     },
+     "Spring_2025": {
+      "tos_hit_pct": 60.608486789431545,
+      "six_decimal_pct": 81.98558847077662
+     },
+     "Summer_2025": {
+      "tos_hit_pct": 67.1451355661882,
+      "six_decimal_pct": 85.8054226475279
+     },
+     "Fall_2025": {
+      "tos_hit_pct": 72.90480065093573
+     },
+     "Spring_2026": {
+      "tos_hit_pct": 79.23823749066467
+     },
+     "Summer_2026": {
+      "tos_hit_pct": 86.19329388560158
+     }
+    },
+    "values": {
+     "tos": 5.7861
+    }
+   },
+   "dispersion": {
+    "per_term": {
+     "Spring_2022": {
+      "anchor_share_shared": 1.0
+     },
+     "Summer_2022": {
+      "anchor_share_shared": 1.0
+     },
+     "Fall_2022": {
+      "anchor_share_shared": 1.0
+     },
+     "Spring_2023": {
+      "anchor_share_shared": 1.0
+     },
+     "Summer_2023": {
+      "anchor_share_shared": 1.0
+     },
+     "Fall_2023": {
+      "anchor_share_shared": 1.0
+     },
+     "Spring_2024": {
+      "anchor_share_shared": 1.0
+     },
+     "Summer_2024": {
+      "anchor_share_shared": 1.0
+     },
+     "Fall_2024": {
+      "anchor_share_shared": 1.0
+     },
+     "Spring_2025": {
+      "anchor_share_shared": 1.0
+     },
+     "Summer_2025": {
+      "anchor_share_shared": 1.0
+     },
+     "Fall_2025": {
+      "anchor_share_shared": 1.0
+     },
+     "Spring_2026": {
+      "anchor_share_shared": 1.0
+     },
+     "Summer_2026": {
+      "anchor_share_shared": 1.0
+     }
+    }
+   },
+   "crowd": {
+    "per_term": {
+     "Spring_2022": {
+      "ensemble_sharpe": 1.0957145123849246,
+      "mean_member_sharpe": 0.9487788519106266,
+      "mean_pairwise_correlation": 0.727178829852164,
+      "diversification_ratio": 1.1715273670916495,
+      "students": 893,
+      "distinct_baskets": 304,
+      "inverse_simpson": 54.593619497501194,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        1.0312922046591178,
+        1.1466554461758893
+       ],
+       "inverse_simpson": [
+        45.04038590931909,
+        59.150915829126376
+       ]
+      }
+     },
+     "Summer_2022": {
+      "ensemble_sharpe": 1.1450936310799218,
+      "mean_pairwise_correlation": 0.7159988285404632,
+      "students": 698,
+      "inverse_simpson": 65.43164114961053,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        1.0817024504065442,
+        1.2036265663732009
+       ],
+       "inverse_simpson": [
+        50.90539541541484,
+        70.01960294289644
+       ]
+      }
+     },
+     "Fall_2022": {
+      "ensemble_sharpe": 1.1315039964381381,
+      "mean_pairwise_correlation": 0.7038815151399734,
+      "students": 816,
+      "inverse_simpson": 70.00168208578638,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        1.073529210989093,
+        1.1851553983375025
+       ],
+       "inverse_simpson": [
+        55.26005471173478,
+        74.6368394076281
+       ]
+      }
+     },
+     "Spring_2023": {
+      "ensemble_sharpe": 1.090665898052572,
+      "mean_pairwise_correlation": 0.7105383980878947,
+      "students": 887,
+      "inverse_simpson": 73.79879936216116,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        1.0374314219048044,
+        1.1443289296605539
+       ],
+       "inverse_simpson": [
+        58.26821755107652,
+        79.07426801451177
+       ]
+      }
+     },
+     "Summer_2023": {
+      "ensemble_sharpe": 1.0510466275823431,
+      "mean_pairwise_correlation": 0.6976850280258196,
+      "students": 550,
+      "inverse_simpson": 88.65767878077374,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.990025638715408,
+        1.1115862995515495
+       ],
+       "inverse_simpson": [
+        66.39596136962247,
+        87.13336438057433
+       ]
+      }
+     },
+     "Fall_2023": {
+      "ensemble_sharpe": 1.0194701103545385,
+      "mean_pairwise_correlation": 0.7268649699167313,
+      "students": 900,
+      "inverse_simpson": 59.64653902798232,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.9642153237862514,
+        1.0704744921528238
+       ],
+       "inverse_simpson": [
+        48.217040451502065,
+        65.06839251741607
+       ]
+      }
+     },
+     "Spring_2024": {
+      "ensemble_sharpe": 1.0765683426013304,
+      "mean_pairwise_correlation": 0.7136927643616472,
+      "students": 875,
+      "inverse_simpson": 104.86577181208054,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        1.0254807045251595,
+        1.1206810015740236
+       ],
+       "inverse_simpson": [
+        81.9078630907588,
+        107.3402134346317
+       ]
+      }
+     },
+     "Summer_2024": {
+      "ensemble_sharpe": 1.0298055568185074,
+      "mean_pairwise_correlation": 0.7012861458723761,
+      "students": 556,
+      "inverse_simpson": 78.3813387423935,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.9659659471043534,
+        1.0834451905225988
+       ],
+       "inverse_simpson": [
+        58.685112438369345,
+        80.50628496806776
+       ]
+      }
+     },
+     "Fall_2024": {
+      "ensemble_sharpe": 1.016418225729752,
+      "mean_pairwise_correlation": 0.7362487856329255,
+      "students": 1078,
+      "inverse_simpson": 64.74726989079564,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.9655748021864516,
+        1.0720674595417827
+       ],
+       "inverse_simpson": [
+        53.781644808433136,
+        69.61652007527556
+       ]
+      }
+     },
+     "Spring_2025": {
+      "ensemble_sharpe": 1.0076858473815586,
+      "mean_pairwise_correlation": 0.7507277800591287,
+      "students": 1114,
+      "inverse_simpson": 54.857925912828215,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.9593068891280209,
+        1.0539739877757384
+       ],
+       "inverse_simpson": [
+        46.817582558671084,
+        59.81787778881418
+       ]
+      }
+     },
+     "Summer_2025": {
+      "ensemble_sharpe": 0.9753198001537327,
+      "mean_pairwise_correlation": 0.7207050212397182,
+      "students": 537,
+      "inverse_simpson": 43.008053691275165,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.9140022726574114,
+        1.0322332989714476
+       ],
+       "inverse_simpson": [
+        32.89968340084567,
+        48.91755725190839
+       ]
+      }
+     },
+     "Fall_2025": {
+      "ensemble_sharpe": 0.9450040515192406,
+      "mean_pairwise_correlation": 0.7260453320578951,
+      "students": 1049,
+      "inverse_simpson": 39.70989859622533,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.8873131165631366,
+        1.0013366783102209
+       ],
+       "inverse_simpson": [
+        33.07308377700794,
+        43.805980193072514
+       ]
+      }
+     },
+     "Spring_2026": {
+      "ensemble_sharpe": 0.8920420323723716,
+      "mean_member_sharpe": 0.7932018700931597,
+      "mean_pairwise_correlation": 0.761781724006478,
+      "diversification_ratio": 1.1373765120907378,
+      "students": 1164,
+      "distinct_baskets": 292,
+      "inverse_simpson": 17.981366954213673,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.8264281477048449,
+        0.9513979420141505
+       ],
+       "inverse_simpson": [
+        15.574616866031683,
+        19.859427519581462
+       ]
+      }
+     },
+     "Summer_2026": {
+      "ensemble_sharpe": 0.8483137247846702,
+      "mean_pairwise_correlation": 0.751786615291256,
+      "students": 458,
+      "inverse_simpson": 14.35952902519167,
+      "bootstrap_ci": {
+       "ensemble_sharpe": [
+        0.771518888401204,
+        0.9144131097937327
+       ],
+       "inverse_simpson": [
+        11.767306181981377,
+        17.159984245996377
+       ]
+      }
+     }
+    },
+    "spring_sharpe_contrast": {
+     "late_minus_early": -0.203672480012553,
+     "percentile_95_ci": [
+      -0.25849050309099586,
+      -0.14739924235901083
+     ],
+     "replicates": 500
+    },
+    "unique_baskets": 1499,
+    "designs_dropped": 0,
+    "label_horizon": 10,
+    "label_threshold": 0.02,
+    "bags": 20,
+    "leaf_size": 5,
+    "learner_draws": 40
+   },
+   "fundamental_law": {
+    "mean_pairwise_correlation": [
+     0.727178829852164,
+     0.761781724006478
+    ],
+    "independent_equivalent_breadth": [
+     1.3657915730028052,
+     1.290272989778062
+    ]
+   },
+   "robustness": {
+    "by_symbol": {
+     "JPM": {
+      "ensemble_sharpe": {
+       "difference": -0.25392616805580737,
+       "percentile_95_ci": [
+        -0.3108482083264809,
+        -0.19720307421023678
+       ]
+      }
+     },
+     "AAPL": {
+      "ensemble_sharpe": {
+       "early": -0.8900948369937979,
+       "late": -0.5529237147312442,
+       "difference": 0.33717112226255364,
+       "percentile_95_ci": [
+        -0.39224710605251856,
+        1.0420318825507409
+       ]
+      },
+      "learner_draws": 20
+     },
+     "MSFT": {
+      "ensemble_sharpe": {
+       "early": 0.4305194421209928,
+       "difference": 0.010464557612616665,
+       "percentile_95_ci": [
+        -0.08498009596824445,
+        0.09921860536071994
+       ]
+      }
+     },
+     "XOM": {
+      "ensemble_sharpe": {
+       "early": -0.1656344851630435,
+       "late": -0.5120727512762662,
+       "difference": -0.3464382661132227,
+       "near_zero_base": true,
+       "percentile_95_ci": [
+        -0.4382568861467674,
+        -0.257390215552616
+       ]
+      }
+     },
+     "JNJ": {
+      "ensemble_sharpe": {
+       "early": -0.4130117428496429,
+       "late": -0.5441472416118819,
+       "difference": -0.13113549876223896,
+       "near_zero_base": false,
+       "percentile_95_ci": [
+        -0.307525111396933,
+        0.0424151478293297
+       ]
+      }
+     },
+     "WMT": {
+      "ensemble_sharpe": {
+       "early": -0.2724622375852637,
+       "late": -0.23841620073250824,
+       "difference": 0.03404603685275548,
+       "percentile_95_ci": [
+        -0.12324428634505767,
+        0.18010409787650464
+       ]
+      }
+     }
+    },
+    "by_symbol_quantile_labels": {
+     "JPM": {
+      "ensemble_sharpe": {
+       "difference": -0.3531035666638642,
+       "percentile_95_ci": [
+        -0.4328007141663209,
+        -0.2657362309079383
+       ]
+      }
+     },
+     "AAPL": {
+      "ensemble_sharpe": {
+       "early": 1.0235189394791986,
+       "difference": -0.30572883880057533,
+       "percentile_95_ci": [
+        -1.22862221056267,
+        0.42769982238473103
+       ]
+      }
+     },
+     "MSFT": {
+      "ensemble_sharpe": {
+       "early": 0.5003037065654211,
+       "difference": 0.03784212547357779,
+       "percentile_95_ci": [
+        -0.03940137167307147,
+        0.12664083520026714
+       ]
+      }
+     },
+     "XOM": {
+      "ensemble_sharpe": {
+       "early": -0.24119983866272912,
+       "difference": -0.3491342884455447,
+       "percentile_95_ci": [
+        -0.39932306106584375,
+        -0.2940600933884479
+       ]
+      }
+     },
+     "JNJ": {
+      "ensemble_sharpe": {
+       "early": -0.41757259850193557,
+       "difference": -0.09638935711606617,
+       "percentile_95_ci": [
+        -0.19674850645177475,
+        -0.011280428198454925
+       ]
+      }
+     },
+     "WMT": {
+      "ensemble_sharpe": {
+       "early": 0.14819071793103297,
+       "difference": 0.19612095885647443,
+       "percentile_95_ci": [
+        0.08198903473182985,
+        0.3356750711631095
+       ]
+      }
+     }
+    }
+   },
+   "replay_draws": {
+    "precision": {
+     "limit": 0.03
+    },
+    "per_draw": {
+     "spring_contrast": {
+      "min": -0.5511860745622299,
+      "max": 0.020614592267469867
+     }
+    }
+   }
+  },
+  "spec": {
+   "terms_from_files": [
+    "Spring_2024",
+    "Summer_2024",
+    "Fall_2024",
+    "Spring_2025",
+    "Summer_2025",
+    "Fall_2025",
+    "Spring_2026",
+    "Summer_2026"
+   ],
+   "terms_verified_from_course_site": [
+    "Spring_2022",
+    "Summer_2022",
+    "Fall_2022",
+    "Spring_2023",
+    "Summer_2023",
+    "Fall_2023"
+   ],
+   "clauses": {
+    "Spring_2022": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Summer_2022": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Fall_2022": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Spring_2023": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Summer_2023": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Fall_2023": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Fall_2024": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Fall_2025": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": true
+    },
+    "Spring_2024": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Spring_2025": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Spring_2026": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": true
+    },
+    "Summer_2024": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": false
+    },
+    "Summer_2025": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": true
+    },
+    "Summer_2026": {
+     "P6.free_slot": true,
+     "P6.two_from_class": true,
+     "P6.rubric": true,
+     "P6.candidate_list": true,
+     "P8.benchmark_hold": true,
+     "P8.benchmark_sell": true,
+     "P8.precision": true
+    }
+   }
+  },
+  "grades": {
+   "by_year": {
+    "2022": {
+     "P1_report": 0.3843522159802562,
+     "P3_code": 0.6927794268885565,
+     "P3_report": 0.36424392047312454,
+     "P6_report": 0.510523365354531,
+     "P8_code": 0.532201903202835,
+     "P8_report": 0.33834147423214045
+    },
+    "2026": {
+     "P1_report": 0.5491705780235324,
+     "P3_code": 0.796406434901592,
+     "P3_report": 0.49480928225137594,
+     "P6_report": 0.5917731252419514,
+     "P8_code": 0.7460182150163892,
+     "P8_report": 0.42358446548648276
+    }
+   }
+  },
+  "phrases": {
+   "by_comparison": {
+    "2022_to_before_revision": {
+     "Project_6": {
+      "top": {
+       "1": {
+        "fivegram": "crosses above the signal line",
+        "share_early": 0.12954876273653565,
+        "share_late": 0.28174123337363965
+       },
+       "9": {
+        "fivegram": "the simple moving average sma",
+        "share_early": 0.18522561863173218,
+        "share_late": 0.30713422007255137
+       }
+      }
+     }
+    }
+   }
+  },
+  "sweep": {
+   "floors": {
+    "0": 2,
+    "3": 10
+   },
+   "caps": {
+    "0": 0.25
+   },
+   "published": {
+    "cap": 0.5
+   },
+   "single_threshold": {
+    "min_post_minus_pre": 1.3484926542620879,
+    "max_post_minus_pre": 3.247316746281963
+   },
+   "full_grid": {
+    "settings": 16,
+    "min_post_minus_pre": 1.3149958173607679,
+    "max_post_minus_pre": 3.5085497983009115
+   },
+   "settings": [
+    {
+     "floor": 3,
+     "cap": 0.5,
+     "single_threshold": true,
+     "post_minus_pre": 2.684302791301456,
+     "post_minus_pre_ci": [
+      2.233006847281167,
+      3.148202672810266
+     ]
+    },
+    {
+     "floor": 2,
+     "cap": 0.5,
+     "single_threshold": true,
+     "post_minus_pre": 3.247316746281963,
+     "post_minus_pre_ci": [
+      2.7718117615957087,
+      3.8638742099771046
+     ]
+    },
+    {
+     "cap": 0.25,
+     "single_threshold": true,
+     "post_minus_pre": 2.866093156558118,
+     "post_minus_pre_ci": [
+      2.4749644192697784,
+      3.2670660880976827
+     ]
+    },
+    {
+     "cap": 0.75,
+     "single_threshold": true,
+     "post_minus_pre": 2.5833659976001693,
+     "post_minus_pre_ci": [
+      2.1636332391585125,
+      3.1161216765542856
+     ]
+    },
+    {
+     "cap": null,
+     "single_threshold": true,
+     "post_minus_pre": 2.5833659976001693,
+     "post_minus_pre_ci": [
+      2.1636332391585125,
+      3.1161216765542856
+     ]
+    },
+    {
+     "floor": 5,
+     "cap": 0.5,
+     "single_threshold": true,
+     "post_minus_pre": 2.02494776703779,
+     "post_minus_pre_ci": [
+      1.6637651451013145,
+      2.3836006126725953
+     ]
+    },
+    {
+     "floor": 10,
+     "cap": 0.5,
+     "single_threshold": true,
+     "post_minus_pre": 1.3484926542620879,
+     "post_minus_pre_ci": [
+      1.1119543774274037,
+      1.594218124341033
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 3.5085497983009115,
+     "post_minus_pre_ci": [
+      3.067797782535564,
+      4.046874882669582
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 3.229581059744448,
+     "post_minus_pre_ci": [
+      2.7115967568348123,
+      3.8283681724378904
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 3.229581059744448,
+     "post_minus_pre_ci": [
+      2.7115967568348123,
+      3.8283681724378904
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 2.0818119832376367,
+     "post_minus_pre_ci": [
+      1.8029452493445206,
+      2.3909076952866686
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 1.9875348584507389,
+     "post_minus_pre_ci": [
+      1.6358004735145788,
+      2.365069117065525
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 1.9875348584507389,
+     "post_minus_pre_ci": [
+      1.6358004735145788,
+      2.365069117065525
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 1.4171866612593575,
+     "post_minus_pre_ci": [
+      1.2162847897614089,
+      1.584142378456363
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 1.3149958173607679,
+     "post_minus_pre_ci": [
+      1.0316564902167555,
+      1.5802420191854458
+     ]
+    },
+    {
+     "single_threshold": false,
+     "post_minus_pre": 1.3149958173607679,
+     "post_minus_pre_ci": [
+      1.0316564902167555,
+      1.5802420191854458
+     ]
+    }
+   ]
+  }
+ }
+}

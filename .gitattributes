@@ -1,0 +1,2 @@
+# Preserve exact bytes, so the recorded hashes stay valid on every platform.
+* -text

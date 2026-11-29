@@ -1,0 +1,83 @@
+{
+ "about": "Sharpe ratios of three designs on JPM with fixed labels, computed with the authors' pipeline: one learner draw (seed 13), and the mean path over learner seeds 1 to 20. test_reproduce.py re-runs them with replay.py.",
+ "designs": [
+  {
+   "design": [
+    "bollinger",
+    "macd",
+    "momentum",
+    "sma"
+   ],
+   "symbol": "JPM",
+   "seed": 13,
+   "labels": "fixed",
+   "sharpe": 0.7068013529889903
+  },
+  {
+   "design": [
+    "bollinger",
+    "cci",
+    "macd",
+    "momentum",
+    "rsi"
+   ],
+   "symbol": "JPM",
+   "seed": 13,
+   "labels": "fixed",
+   "sharpe": 1.7732131569728564
+  },
+  {
+   "design": [
+    "ema",
+    "macd",
+    "mfi",
+    "rsi",
+    "sma"
+   ],
+   "symbol": "JPM",
+   "seed": 13,
+   "labels": "fixed",
+   "sharpe": 0.9970922397087556
+  }
+ ],
+ "mean_of_draws": [
+  {
+   "design": [
+    "bollinger",
+    "macd",
+    "momentum",
+    "sma"
+   ],
+   "symbol": "JPM",
+   "seeds": "1-20",
+   "labels": "fixed",
+   "sharpe": 1.5536985221097717
+  },
+  {
+   "design": [
+    "bollinger",
+    "cci",
+    "macd",
+    "momentum",
+    "rsi"
+   ],
+   "symbol": "JPM",
+   "seeds": "1-20",
+   "labels": "fixed",
+   "sharpe": 0.6484649301959655
+  },
+  {
+   "design": [
+    "ema",
+    "macd",
+    "mfi",
+    "rsi",
+    "sma"
+   ],
+   "symbol": "JPM",
+   "seeds": "1-20",
+   "labels": "fixed",
+   "sharpe": 1.5944493545278142
+  }
+ ]
+}

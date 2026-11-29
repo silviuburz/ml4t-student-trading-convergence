@@ -1,0 +1,14 @@
+# Pinned versions. The published figures were drawn with matplotlib 3.10.0, and
+# the replay results were produced with NumPy 2.5.1 and pandas 3.0.5.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.0
+numpy==2.5.1
+packaging==26.4
+pandas==3.0.5
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
