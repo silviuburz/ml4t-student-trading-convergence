@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ML4T student trading convergence | Burz, Bryant &amp; Joyner</title>
-  <meta name="description" content="55,809 student reports across fourteen terms of Machine Learning for Trading: what converged, what did not, and full offline replication materials.">
+  <meta name="description" content="Across 55,809 Georgia Tech reports, students chose more similar trading strategies even as grades rose and fewer reports shared exact sentences.">
   <meta name="theme-color" content="#15304a">
   <meta name="citation_title" content="Convergence Without More Verbatim Reuse: What Changed in 55,809 Student Reports Across Fourteen Terms, and What Did Not">
   <meta name="citation_author" content="Burz, Silviu">
@@ -15,121 +15,210 @@
   <link rel="canonical" href="https://silviuburz.github.io/ml4t-student-trading-convergence/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ML4T student trading convergence | Burz, Bryant &amp; Joyner">
-  <meta property="og:description" content="55,809 student reports across fourteen terms of Machine Learning for Trading: choices narrowed 67.1% and replayed Sharpe on JPM fell 18.6%, while grades and similarity screens looked better.">
+  <meta property="og:description" content="Across 55,809 Georgia Tech reports, students chose more similar trading strategies even as grades rose and fewer reports shared exact sentences.">
   <meta property="og:url" content="https://silviuburz.github.io/ml4t-student-trading-convergence/">
   <meta property="og:image" content="https://silviuburz.github.io/ml4t-student-trading-convergence/assets/crowd.png">
+  <meta property="og:image:width" content="1500">
+  <meta property="og:image:height" content="922">
+  <meta property="og:image:alt" content="Fourteen terms of trading strategies: indicator variety, return correlation, risk-adjusted performance and class size.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Fourteen terms of trading strategies: indicator variety, return correlation, risk-adjusted performance and class size.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=0a75336">
+  <script src="site.js?v=acc2339" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="site-header">
-      <a class="project-name" href="#main">ML4T student trading convergence</a>
+      <span class="project-name">ML4T student trading convergence</span>
       <nav aria-label="On this page">
         <a href="#findings">Findings</a>
+        <a href="#methods">Methods</a>
         <a href="#abstract">Abstract</a>
         <a href="#materials">Materials</a>
-        <a href="#citation">Cite</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="paper-title">
         <div class="publication">
-          <span class="badge">LAK27 &middot; Journal of Learning Analytics</span>
-          <span class="publication-year">Accepted full research paper</span>
+          <span class="badge">Journal of Learning Analytics</span>
+          <span class="publication-year">Accepted at LAK27 &middot; Forthcoming</span>
         </div>
         <h1 id="paper-title">Convergence Without More Verbatim Reuse: What Changed in 55,809 Student Reports Across Fourteen Terms, and What Did Not</h1>
         <p class="authors">
           <span class="author-item"><span class="author-profile">
-            <a href="https://orcid.org/0009-0007-3074-8414">Silviu Burz</a>
+            <a href="https://orcid.org/0009-0007-3074-8414" aria-describedby="affiliation-1 affiliation-2">Silviu Burz<sup aria-hidden="true">1,2</sup></a>
             <a class="author-website" href="https://silviuburz.com/" rel="author" aria-label="Silviu Burz's personal website">Website</a>
           </span><span aria-hidden="true">,</span></span>
-          <a href="https://orcid.org/0000-0003-0517-7035">Steven Bryant</a>
+          <a href="https://orcid.org/0000-0003-0517-7035" aria-describedby="affiliation-1">Steven Bryant<sup aria-hidden="true">1</sup></a>
           <span aria-hidden="true">&amp;</span>
-          <a href="https://orcid.org/0000-0003-0537-6229">David Joyner</a>
+          <a href="https://orcid.org/0000-0003-0537-6229" aria-describedby="affiliation-1">David Joyner<sup aria-hidden="true">1</sup></a>
         </p>
-        <p class="affiliation">Georgia Institute of Technology &middot; National University of Science and Technology POLITEHNICA Bucharest</p>
-        <p class="hero-summary">When thousands of students complete the same recurring course projects across four and a half years, does their writing or technical work grow more alike, and would grades or similarity checks notice?</p>
+        <p class="affiliation">
+          <sup>1</sup> <span id="affiliation-1">Georgia Institute of Technology</span><br>
+          <sup>2</sup> <span id="affiliation-2">National University of Science and Technology POLITEHNICA Bucharest</span>
+        </p>
+        <p class="hero-summary">Can two reports describe the same trading strategy without sharing
+          a sentence? Over fourteen terms, students shared fewer exact sentences but chose
+          increasingly similar combinations of trading indicators.</p>
         <div class="actions">
           <a class="button button-primary" href="https://github.com/silviuburz/ml4t-student-trading-convergence">Code &amp; replication <span aria-hidden="true">&nearr;</span></a>
           <a class="button button-secondary" href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/METHODS.md">Read the methods <span aria-hidden="true">&nearr;</span></a>
           <a class="text-link" href="#citation">Cite this work <span aria-hidden="true">&darr;</span></a>
         </div>
-        <p class="doi">Accepted at LAK27; DOI and publication details will be added upon appearance in the <em>Journal of Learning Analytics</em>.</p>
       </section>
 
       <figure class="instrument">
         <div class="figure-heading">
-          <span class="eyebrow">Short-range phrasing across fourteen terms</span>
-          <a href="assets/prose.png" target="_blank" rel="noopener">Open full-size figure <span aria-hidden="true">&nearr;</span></a>
+          <span class="eyebrow">Figure 1 &middot; Phrase sharing across fourteen terms</span>
+          <select class="panel-picker" aria-label="Explore Figure 1 by panel" hidden>
+            <option value="">All panels</option>
+            <option value="0 67% 0 0" data-note="The five-word comparison shows the largest increase. Each point represents one term.">Five words</option>
+            <option value="0 33.5% 0 33%" data-note="Eight-word phrases also became more common within a class, but the increase was smaller.">Eight words</option>
+            <option value="0 0 0 66.5%" data-note="The change was smallest for twelve-word phrases. The vertical scale is much narrower here.">Twelve words</option>
+          </select>
+          <a href="assets/prose.png" target="_blank" rel="noopener" aria-label="Open Figure 1 at full size">Full size <span aria-hidden="true">&nearr;</span></a>
         </div>
-        <a class="figure-link" href="assets/prose.png" target="_blank" rel="noopener" aria-label="Open Figure 1 at full size">
-          <img src="assets/prose.png" width="1650" height="462"
-            alt="Three panels from Figure 1 showing excess n-gram overlap by term from spring 2022 to summer 2026 at five-, eight-, and twelve-word spans, with the largest absolute rise at five-word spans.">
-        </a>
-        <figcaption><strong>Short phrases converged while exact sentences did not.</strong>
-          Excess overlap measures same-term phrase sharing minus cross-term sharing on the same project.
-          From 2022 to 2026, five-word phrase excess overlap rose from 0.27 to 2.95 percentage points
-          (+2.68, 95% interval [2.23, 3.15]), with smaller gains at eight- and twelve-word spans.</figcaption>
+        <div class="figure-scroll" tabindex="0" role="region" aria-label="Figure 1" aria-describedby="prose-scroll-hint">
+          <div class="figure-plot">
+            <img src="assets/prose.png" width="1650" height="462"
+              alt="Figure 1: Students shared more phrases with classmates than with students in other terms. The increase was largest for five-word phrases and smallest for twelve-word phrases.">
+          </div>
+        </div>
+        <p class="figure-hint" id="prose-scroll-hint">Swipe or scroll horizontally to see all panels.</p>
+        <figcaption>Each panel compares phrase sharing within a class with sharing on the
+          same assignment in other terms. For five-word phrases, the gap grew from 0.27
+          percentage points in 2022 to 2.95 in 2026.</figcaption>
       </figure>
 
       <section class="section findings" id="findings" aria-labelledby="findings-title">
         <div class="section-heading">
           <p class="eyebrow">Main findings</p>
-          <h2 id="findings-title">Choices narrowed and replayed trading performance fell on the assignment's stock, while grades and similarity screens looked better.</h2>
+          <h2 id="findings-title">Grades rose while trading strategies grew more alike.</h2>
         </div>
         <div class="finding-grid">
           <div class="result">
             <div class="headline-stats">
-              <div class="stat-block">
-                <p class="result-label">Combined trading-test Sharpe (JPM)</p>
+              <div class="stat-block" id="trading-performance">
+                <p class="result-label"><a class="permalink" href="#trading-performance">Risk-adjusted return on JPMorgan Chase (JPM)</a></p>
                 <p class="result-number">&minus;18.6% <span class="result-unit">spring 2022 to spring 2026</span></p>
-                <p class="interval">Ensemble Sharpe fell from 1.096 to 0.892 (difference &minus;0.204, 95% interval [&minus;0.258, &minus;0.147], 40 learner draws); five other stocks are mixed.</p>
+                <p class="interval">The combined portfolio's Sharpe ratio, meaning return per unit of risk,
+                  fell from 1.096 to 0.892. The change was &minus;0.204 (95% interval [&minus;0.258, &minus;0.147]).</p>
               </div>
-              <div class="stat-block">
-                <p class="result-label">Effective trading-indicator designs</p>
+              <div class="stat-block" id="strategy-diversity">
+                <p class="result-label"><a class="permalink" href="#strategy-diversity">Variety of trading indicators</a></p>
                 <p class="result-number">&minus;67.1% <span class="result-unit">spring 2022 to spring 2026</span></p>
-                <p class="interval">Effective distinct designs fell from 54.6 ([45.0, 59.2]) to 18.0 ([15.6, 19.9]), while raw distinct designs barely moved (304 to 292).</p>
+                <p class="interval">The number of equally common designs that would give the same
+                  concentration fell from 54.6 to 18.0. The count of distinct sets barely changed:
+                  304 to 292.</p>
               </div>
             </div>
+            <p class="verification"><a class="text-link" href="#trace-a-number">Trace the 67.1% decline <span aria-hidden="true">&darr;</span></a></p>
             <ul class="key-metrics">
-              <li><strong>+2.68 percentage points</strong> in five-word phrase excess overlap (0.27 to 2.95, 95% interval [2.23, 3.15]).</li>
-              <li><strong>1.80% to 0.51%</strong> exact-sentence sharing within a term; cross-term sharing fell too, keeping sentence excess near zero.</li>
-              <li><strong>More varied document features:</strong> top-10 citation concentration fell (44.1% to 34.5%), vocabulary entropy rose, and heading overlap fell.</li>
-              <li><strong>Higher conventional signals:</strong> full-credit shares rose across every graded component (Project 6 report: 51.1% to 59.2%), and accepted benchmark reporting rose (42.8% to 79.0%).</li>
+              <li>The gap for five-word phrases grew by 2.68 percentage points
+                (95% interval [2.23, 3.15]). Exact sentence sharing within a class fell from 1.80% to 0.51%.</li>
+              <li>The ten most cited works accounted for 34.5% of citations in 2026, down from 44.1% in 2022.
+                Vocabulary and headings also became more varied.</li>
+              <li>Full credit on the Project 6 report rose from 51.1% to 59.2%.
+                The share reporting an accepted benchmark value rose from 42.8% to 79.0%.</li>
             </ul>
           </div>
           <aside class="result-context" aria-label="How to interpret this result">
-            <p><strong>Fourteen terms, one recurring course.</strong> The corpus covers
-              <strong>55,809</strong> eligible reports written by <strong>15,238</strong> students
-              from spring 2022 to summer 2026 in Georgia Tech's online graduate course
-              <em>Machine Learning for Trading</em> (CS7646).</p>
-            <p><strong>How to read the replay result:</strong>
-              All 1,499 declared indicator sets are re-run under one fixed learner (averaged over 40 draws on JPM, 20 on other stocks).
-              Comparing the mean of all three 2022 terms with both 2026 terms gives a similar Sharpe drop on JPM
-              (<strong>&minus;0.254</strong>, 95% interval [&minus;0.311, &minus;0.197]). In both years, a cohort behaved like
-              <strong>fewer than two independent strategies</strong> (breadth 1.37 vs. 1.29). Across five other stocks, directions are mixed.</p>
-            <p class="scope-note">Descriptive cohort-level record. The performance drop holds on the assignment's stock (JPM) under a fixed learner, not consistently across other stocks. Individual tool use was not observed; generative-AI availability is one possible explanation rather than an established cause.</p>
+            <p>From spring 2022 through summer 2026, 15,238 students submitted 55,809 eligible
+              reports in Georgia Tech's online graduate course <em>Machine Learning for Trading</em> (CS7646).</p>
+            <p>The study tested all 1,499 reported indicator sets on JPM using the same algorithm.
+              In both spring classes, the strategies moved together so closely that the portfolio
+              behaved like fewer than two independent bets.</p>
+            <p class="scope-note">The JPM result did not hold across all five other stocks.
+              The study did not track individual use of generative AI, so it cannot establish
+              whether those tools caused the change.</p>
           </aside>
         </div>
 
         <figure class="instrument">
           <div class="figure-heading">
-            <span class="eyebrow">Declared designs and trading replay</span>
-            <a href="assets/crowd.png" target="_blank" rel="noopener">Open full-size figure <span aria-hidden="true">&nearr;</span></a>
+            <span class="eyebrow">Figure 4 &middot; Trading strategies by term</span>
+            <select class="panel-picker" aria-label="Explore Figure 4 by panel" hidden>
+              <option value="">All panels</option>
+              <option value="0 50% 50% 0" data-note="A few popular indicator sets can dominate a class even if many other combinations appear once.">Indicator variety</option>
+              <option value="0 0 50% 50%" data-note="Higher correlation means the strategies tend to gain or lose on the same days.">Correlation</option>
+              <option value="50% 50% 0 0" data-note="Each point measures risk-adjusted performance on JPM using prices from the same two test years.">Performance</option>
+              <option value="50% 0 0 50%" data-note="This panel counts students who contributed an indicator set. Each student counts once per term.">Class size</option>
+            </select>
+            <a href="assets/crowd.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full size">Full size <span aria-hidden="true">&nearr;</span></a>
           </div>
-          <a class="figure-link" href="assets/crowd.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full size">
-            <img src="assets/crowd.png" width="1500" height="922"
-              alt="Four panels from Figure 4 showing effective distinct designs, mean pairwise correlation, combined Sharpe ratio on the assignment's out-of-sample test, and cohort size across all fourteen terms.">
-          </a>
-          <figcaption><strong>Concentration increased even as enrollment grew.</strong>
-            Between spring 2022 and spring 2026, Project 6 replay contributors rose 30.3% (893 to 1,164)
-            while effective distinct designs fell by two thirds and the combined trading result on the assignment's stock fell 18.6%.</figcaption>
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="Figure 4" aria-describedby="crowd-scroll-hint">
+            <div class="figure-plot">
+              <img src="assets/crowd.png" width="1500" height="922"
+                alt="Figure 4 compares the variety of indicator sets, how closely returns moved together, portfolio performance and the number of contributors in each of fourteen terms.">
+            </div>
+          </div>
+          <p class="figure-hint" id="crowd-scroll-hint">Swipe or scroll horizontally to see all panels.</p>
+          <figcaption>Between spring 2022 and spring 2026, the number of students contributing
+            indicator sets rose from 893 to 1,164. Average correlation between strategy
+            returns rose from 0.73 to 0.76.</figcaption>
         </figure>
+
+        <div class="finding-grid stock-comparison" id="cross-stock-results">
+          <div>
+            <h3><a class="permalink" href="#cross-stock-results">Did the decline extend beyond JPMorgan Chase?</a></h3>
+            <p>Only JPM and Exxon Mobil (XOM) had 95% intervals entirely below zero.
+              The other four intervals included zero.</p>
+            <p>The 18.6% decline compares two spring classes. The table uses all three terms
+              in 2022 and both terms in 2026. It shows the difference between the two yearly
+              averages in Sharpe units, not percentages.</p>
+          </div>
+          <table id="pooled-sharpe">
+            <caption>Change in ensemble Sharpe (2026 minus 2022)</caption>
+            <thead>
+              <tr><th scope="col">Stock</th><th scope="col">Change</th><th scope="col">95% interval</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">JPM</th><td>&minus;0.254</td><td>[&minus;0.311, &minus;0.197]</td></tr>
+              <tr><th scope="row">AAPL</th><td>+0.337</td><td>[&minus;0.392, +1.042]</td></tr>
+              <tr><th scope="row">MSFT</th><td>+0.010</td><td>[&minus;0.085, +0.099]</td></tr>
+              <tr><th scope="row">XOM</th><td>&minus;0.346</td><td>[&minus;0.438, &minus;0.257]</td></tr>
+              <tr><th scope="row">JNJ</th><td>&minus;0.131</td><td>[&minus;0.308, +0.042]</td></tr>
+              <tr><th scope="row">WMT</th><td>+0.034</td><td>[&minus;0.123, +0.180]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section methods" id="methods" aria-labelledby="methods-title">
+        <div class="section-heading">
+          <p class="eyebrow">Methods</p>
+          <h2 id="methods-title">Comparing strategies across classes</h2>
+        </div>
+        <details>
+          <summary>How did the authors reconstruct a strategy?</summary>
+          <p>They identified the trading indicators named in each Project 6 report.
+            A set counted once per student per term, regardless of the order of the indicators.
+            The backtest used the same settings for every class. It tested the choice of
+            indicators, not the student's code.</p>
+        </details>
+        <details>
+          <summary>How did the backtest compare performance?</summary>
+          <p>The model trained on prices from 2008 and 2009 and traded on prices from 2010
+            and 2011. Each class faced the same market. The study averaged daily returns over
+            40 runs per design on JPM and 20 on each other stock. More popular designs received
+            more weight in the class portfolio.</p>
+        </details>
+        <details>
+          <summary>How much diversification did the extra students add?</summary>
+          <p>The calculation combines the popularity of each design with the correlation
+            between returns. It estimates how many independent strategies would give the
+            same diversification. The answer fell from 1.37 in spring 2022 to 1.29 in spring 2026.</p>
+        </details>
+        <details>
+          <summary>What did grades and sentence matching miss?</summary>
+          <p>A report can earn full credit and use original wording while describing the same
+            indicators as many other reports. The study counted those choices separately.
+            To account for shared assignment language, it also compared phrase sharing within
+            each class with sharing on the same project across other terms.</p>
+        </details>
       </section>
 
       <section class="section abstract" id="abstract" aria-labelledby="abstract-title">
@@ -159,28 +248,25 @@
 
       <section class="section materials" id="materials" aria-labelledby="materials-title">
         <div class="section-heading">
-          <p class="eyebrow">Code &amp; replication</p>
-          <h2 id="materials-title">Check every number. Redraw every figure. Re-run the replay.</h2>
+          <p class="eyebrow">Materials</p>
+          <h2 id="materials-title">Reproduce the results</h2>
         </div>
-        <p>The repository ships a single derived data bundle (<code>paper_data.json</code>), pinned
-          requirements, verification scripts, figure drawing code, a complete methods specification,
-          and the inputs needed to re-run all <strong>1,499</strong> trading-strategy designs, each over
-          40 learner draws, and 11 robustness configurations offline. Readers can reproduce all <strong>201</strong>
-          printed numbers, all <strong>20</strong> counted prose claims, and all <strong>5</strong>
-          figures pixel for pixel.</p>
-        <p>The <strong>55,809 student reports and grading workbooks are not included</strong>, because
-          they are protected student coursework containing worked solutions to recurring assignments.
-          Rebuilding the derived counts directly from raw student PDFs is not supported by this
-          release; the authors' full analysis code and complete result files are available on request.</p>
+        <p class="snapshot" id="trace-a-number">To trace the decline in indicator variety, run
+          <code>python reproduce.py --show 67.1</code> from the repository root after setup.
+          Two results round to 67.1. The entry <code>crowd.eff_drop</code> shows the formula,
+          the unrounded result and the source fields for both spring terms. Replace <code>67.1</code> with another
+          printed number to check it.</p>
+        <p>The public summaries let you check 201 numbers and 20 claims, redraw five figures
+          and rerun the backtests. The 11 additional tests use the 770 designs from the terms
+          in the yearly comparison.</p>
+        <p>Student reports and grading workbooks are private. You cannot rebuild the summaries
+          from individual submissions. The authors can provide the full analysis code and
+          result files on request.</p>
         <div class="resource-links">
-          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence#quick-start-verify-numbers-claims-and-figures">Quick start &amp; checks <span aria-hidden="true">&nearr;</span></a>
-          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/paper_data.json">paper_data.json <span aria-hidden="true">&nearr;</span></a>
-          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/tree/main/replay">Trading replay <span aria-hidden="true">&nearr;</span></a>
-          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/METHODS.md">Full methods (METHODS.md) <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence#quick-start-verify-numbers-claims-and-figures">Setup &amp; checks <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/paper_data.json">Aggregate results <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/tree/main/replay">Backtest code <span aria-hidden="true">&nearr;</span></a>
         </div>
-        <p class="snapshot">Need to trace a specific figure or number in the paper? Run
-          <code>python reproduce.py --show 67.1</code> after setup to print its formula, source JSON
-          pointer, raw value, and every section where it appears.</p>
       </section>
 
       <section class="section citation" id="citation" aria-labelledby="citation-title">
@@ -207,7 +293,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Authors' project page for LAK27 / <em>Journal of Learning Analytics</em>.</p>
+      <p><a href="https://silviuburz.com/research/">More research by Silviu Burz</a></p>
       <p>Code: <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/LICENSE-code">MIT</a>.
         Derived data &amp; docs: <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/LICENSE-data">CC BY 4.0</a>.</p>
     </footer>

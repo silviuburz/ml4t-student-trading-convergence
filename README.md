@@ -9,37 +9,37 @@ paper at **LAK27**, to appear in the *Journal of Learning Analytics*.
 
 **Project website:** [silviuburz.github.io/ml4t-student-trading-convergence](https://silviuburz.github.io/ml4t-student-trading-convergence/)
 
-When thousands of students complete the same recurring course projects across
-four and a half years, does their writing or technical work grow more alike,
-and would ordinary grades or similarity checks notice?
+Can students describe the same trading strategy without writing the same
+sentence? The study compares 55,809 reports from 15,238 students in Georgia
+Tech's online graduate course *Machine Learning for Trading* (CS7646).
+It covers fourteen terms from spring 2022 to summer 2026.
 
 ## Main findings at a glance
 
-Across **55,809 reports** from **15,238 students** over fourteen consecutive
-terms (spring 2022 to summer 2026) of Georgia Tech's online graduate course
-*Machine Learning for Trading* (CS7646), reported technical choices narrowed by
-**67.1%** and replayed group trading performance on the assignment's stock (JPM)
-fell **18.6%** (95% interval `[−0.258, −0.147]` in Sharpe; mixed across five
-other stocks), while grades, accepted benchmark reporting, verbatim-copying
-screens, and sourcing diversity all looked better:
+Students chose more similar sets of trading indicators. Grades rose and
+students shared fewer exact sentences. The trading replay, meaning a backtest
+of the reported indicator sets with one fixed learning algorithm, tested
+whether the choices made a difference on the assignment's stock, JPMorgan
+Chase (JPM). The Sharpe ratio, which is the portfolio's return per unit of
+risk, fell by 18.6% on JPM.
 
 | Measure | 2022 | 2026 | Takeaway |
 |---|---:|---:|---|
-| Effective distinct indicator designs\* | 54.6 | 18.0 | Reported technical choices narrowed by **67.1%** (raw distinct designs barely moved: 304 to 292) |
-| Combined trading replay Sharpe ratio (JPM)\* | 1.096 | 0.892 | Dropped **18.6%** (`−0.204`, 95% interval `[−0.258, −0.147]`, 40 learner draws; year-mean drop `−0.254`, `[−0.311, −0.197]`); cohorts acted like fewer than two independent strategies in both years; five other stocks are mixed |
-| Five-word phrase excess overlap | 0.27 pp | 2.95 pp | Short-range phrasing converged (`+2.68` pp, 95% interval `[2.23, 3.15]`) |
-| Exact-sentence sharing (within term) | 1.80% | 0.51% | Verbatim reuse fell; cross-term sharing fell too, leaving excess near zero |
+| Indicator variety, adjusted for popularity\* | 54.6 | 18.0 | Down **67.1%**, although the count of distinct sets changed little (304 to 292) |
+| Combined Sharpe on JPM\* | 1.096 | 0.892 | Change: `−0.204` (95% interval `[−0.258, −0.147]`) |
+| Extra sharing of five-word phrases within a class | 0.27 pp | 2.95 pp | Up 2.68 percentage points (95% interval `[2.23, 3.15]`) |
+| Exact sentences shared within a term | 1.80% | 0.51% | Sharing fell across terms too, so the gap stayed near zero |
 | Citations to the ten most cited works | 44.1% | 34.5% | Citations, vocabulary and headings became more varied |
 | Full credit, Project 6 report | 51.1% | 59.2% | Grades and accepted benchmark reporting (42.8% → 79.0%) rose without showing the narrowing |
 
-*\*Spring 2022 vs. spring 2026 endpoints.*
+The first two rows compare spring 2022 with spring 2026. The other rows
+compare yearly means. The phrase measure subtracts sharing in other terms
+of the same project. The unit is percentage points (pp).
 
-**Scope:** Every measure is a descriptive cohort-level shift in one online
-graduate course. The trading-replay decline is established on the assignment's
-own stock (JPM) under one fixed learner and out-of-sample window, and does not
-generalize consistently across five other stocks. Individual tool use was not
-observed; generative-AI availability is one possible explanation rather than an
-established cause.
+The change in yearly mean Sharpe on JPM was `−0.254` (95% interval
+`[−0.311, −0.197]`). The five other stocks gave mixed results. The study
+describes one course. It did not track individual use of AI tools and cannot
+establish what caused the changes.
 
 ## Abstract
 
@@ -62,27 +62,17 @@ established cause.
 > showing this narrowing. Generative-AI availability is one possible
 > explanation; tool use was not observed.
 
-## What you can check here (and what is not included)
+## What you can reproduce
 
-- **Check every number and claim offline:** [paper_data.json](./paper_data.json)
-  holds the aggregate derived data behind all **201** printed numbers, **20**
-  counted prose claims, and **5** figures.
-- **Redraw every figure pixel for pixel:** [figures.py](./figures.py) rebuilds
-  all five figures offline and verifies exact pixel identity against the
-  published images.
-- **Re-run the full trading replay:** [replay](./replay/) contains the declared
-  indicator designs per term and the course price files, so
-  [replay/replay.py](./replay/replay.py) re-runs all 1,499 trading strategies,
-  each with 40 learner draws, and all 11 robustness configurations, with 20,
-  from scratch.
-- **Read the full methods specification:** [METHODS.md](./METHODS.md) documents
-  every rule, indicator formula, random-draw order, and post-inspection choice
-  in enough detail to re-implement the pipeline independently.
-- **Not included:** The **55,809 student reports** and **grading workbooks** are
-  not included because they are protected student coursework containing worked
-  solutions to assignments that recur every term. You cannot repeat the step
-  from raw student PDFs to the derived counts in this repository. The authors'
-  full analysis code and complete result files are available on request.
+The public summaries let you check every printed number and counted claim,
+redraw the figures and rerun the trading tests. [METHODS.md](./METHODS.md)
+gives the formulas, the order of random draws and the choices made after
+examining the results.
+
+Student reports and grading workbooks are private. The reports also contain
+solutions to recurring assignments. This release does not reconstruct the
+summaries from student PDFs. The authors can provide the full analysis code
+and result files on request.
 
 ## Quick start: verify numbers, claims, and figures
 
@@ -117,29 +107,27 @@ the declared designs and price files, run:
 python replay/replay.py
 ```
 
-This backtests all 1,499 declared designs on JPMorgan Chase (JPM), the
-assignment's stock, plus 11 robustness runs (five alternative stocks, and
-quantile labels on all six) on the 770 designs of the pooled 2022 and 2026
-terms. Each design runs with many learner seeds, 1 to 40 on JPM with fixed
-labels and 1 to 20 in the other runs, and its replay path is the mean of its
-daily returns over the draws, because one draw of the learner is mostly noise
-([METHODS.md](./METHODS.md), Sections 5.4 and 5.7). That is about 230,000
-backtests, roughly 15 CPU-hours: about 8 hours on two cores, or about 2 hours
-with `--workers 8`. `--only jpm` runs the assignment's stock alone (about
-60,000 backtests), and `--seeds 13` runs one draw per design, as the replay did
-before the averaging.
+The main test runs all 1,499 designs on JPM with fixed thresholds and seeds
+1 to 40. Eleven additional tests use the 770 designs from the 2022 and 2026
+terms. Five test other stocks. Six set the trading thresholds from the
+distribution of training returns for each stock. These tests use seeds 1 to
+20. Each design's daily return is the average across its runs. Sections 5.4
+and 5.7 of the methods explain why one training run can give a misleading result.
 
-The script writes `replay/replay_results.json` and `replay/replay.log`, compares
-every re-run value against `paper_data.json`, substitutes the re-run values, and
-re-checks every printed number and claim. Expected result: **184 of 184** replay
-values identical (maximum difference `0`), with zero number or claim mismatches.
-[replay/replay.py](./replay/replay.py) was written directly from
-[METHODS.md](./METHODS.md) (Section 5.11 documents the exact order of operations
-and random draws). The authors checked it against their own pipeline in parts.
-Given the authors' saved draws, its averaging and intervals reproduce all 184
-values exactly, with no number or claim mismatch. Its backtests reproduce the
-saved daily returns exactly for a fixed sample of 335 designs and new seeds, and
-for every design in a full run of the earlier single-draw replay.
+The full run takes about 230,000 backtests, or 15 CPU-hours. Allow roughly
+eight hours on two cores or two hours with `--workers 8`. Use `--only jpm`
+for about 60,000 backtests on JPM alone. Use `--seeds 13` to run each design
+once, as in the earlier test.
+
+The script writes `replay/replay_results.json` and `replay/replay.log`.
+It compares the new results with `paper_data.json`, then substitutes them
+to check the printed numbers and claims again. A full run should match all
+184 values exactly, with no number or claim mismatches.
+
+The authors tested the steps separately. Starting from the saved draws,
+the averaging and interval calculations reproduced all 184 results.
+The new backtester matched the daily returns on 335 designs with new seeds.
+It also matched every design in the earlier single-run test.
 
 ## Tracing any number in the paper
 
@@ -150,7 +138,7 @@ any printed value from the command line:
 python reproduce.py --show 67.1
 ```
 
-Example output:
+Two entries round to 67.1. For the change in indicator variety, use this one:
 
 ```text
 crowd.eff_drop
@@ -167,10 +155,9 @@ present) turns the raw value into the printed string.
 
 ## Figures
 
-`figures.py` writes each figure to `figures/` and compares decoded pixels
-against the published image hashes (pixel comparison avoids harmless PNG byte
-differences across platforms). Generated images are not committed to this
-repository.
+`figures.py` writes to `figures/` and checks the decoded pixels against the
+reference images. This avoids differences in PNG encoding across systems.
+Keep these generated files out of the repository.
 
 | Figure | What it shows | Function in `figures.py` | Output file |
 |---|---|---|---|
@@ -184,40 +171,29 @@ repository.
 
 ### Key files
 
-- [paper_data.json](./paper_data.json) — single data bundle containing `about`
-  (provenance and scope), `numbers` (201 printed values), `claims` (20 counted
-  prose claims), `literals` (19 fixed non-measurement numbers), `figures` and
-  `tables` (captions and pixel hashes), and `data` (the six derived data
-  sections: `corpus`, `designs`, `spec`, `grades`, `phrases`, `sweep`).
-- [reproduce.py](./reproduce.py) — recomputes every printed number and counted
-  claim from `paper_data.json` using an arithmetic-only expression evaluator.
-- [claims.py](./claims.py) — derives the 20 counted prose claims from the
-  derived data.
-- [figures.py](./figures.py) — draws all five figures and checks pixel hashes.
-- [test_reproduce.py](./test_reproduce.py) — verifies tamper detection,
-  safe formula evaluation, figure regeneration, and reference replay outputs.
-- [replay/](./replay/) — `replay.py` (standalone backtester), `designs.json`
-  (per-term counts of each declared indicator set), `prices/` (course CSV price
-  files for the seven symbols), and `reference.json` (reference test designs).
-- [METHODS.md](./METHODS.md) — complete specification of corpus eligibility,
-  text measures, indicator extraction, benchmark and grade checks, specification
-  audit, and trading replay, including choices made after inspection.
-- [docs/](./docs/) — static GitHub Pages project website
-  ([silviuburz.github.io/ml4t-student-trading-convergence](https://silviuburz.github.io/ml4t-student-trading-convergence/)).
+- `paper_data.json` holds the source record, 201 measurements, 20 claims,
+  19 fixed numbers, figure and table records and six sets of derived data.
+- [reproduce.py](./reproduce.py) evaluates the formulas. [claims.py](./claims.py)
+  checks the 20 statements based on the results.
+- [figures.py](./figures.py) draws the five figures and checks their pixels.
+- [test_reproduce.py](./test_reproduce.py) checks changes to the inputs,
+  formula evaluation, figure generation and reference trading results.
+- [replay/](./replay/) contains the backtester, counts of indicator sets by
+  term, course price files for seven symbols and the reference designs.
+- [docs/](./docs/) holds the project website. Run `python test_site.py`
+  to check its stock table against the public results.
 
 ### Provenance and omitted records
 
-`about.provenance` inside [paper_data.json](./paper_data.json) records the
-source commit, SHA-256 hashes of every full result file, and the SHA-256 hash of
-the camera-ready upload package. The builder automatically selected only the
-JSON paths read by the scripts in this repository (no paths were hand-picked)
-and verified exact number, claim, and pixel matches before writing the file.
+`about.provenance` records the source commit and SHA-256 checksums of the
+full result files and camera-ready upload. The builder kept only the JSON
+paths that the scripts read. Before saving, it checked every number, claim
+and figure against the originals.
 
-Omitted by design: the 55,809 student reports, grading workbooks, raw assignment
-texts/answer keys (only the four published benchmark values appear), daily
-replay return series (regenerated by `replay/replay.py`), and any single-student
-or single-report records. (`replay/designs.json` counts how many students chose
-each indicator combination per term; an indicator set identifies no student.)
+The bundle contains no individual student or report records. It excludes
+assignment texts and answer keys except for the four published benchmark
+values. `replay/designs.json` counts students by indicator set and term
+without names or identifiers. Run the backtester to regenerate daily returns.
 
 ## Cite this work
 
