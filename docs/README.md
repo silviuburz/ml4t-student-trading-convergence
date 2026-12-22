@@ -8,14 +8,56 @@ the manuscript or any student reports.
 
 The author line numbers the institutions, not the manuscript's author contact
 notes. Georgia Institute of Technology is 1 and National University of Science
-and Technology POLITEHNICA Bucharest is 2. Burz lists both; Bryant and Joyner
-list only 1, as in the camera-ready manuscript's affiliation addresses.
+and Technology POLITEHNICA Bucharest is 2. The first author lists both
+institutions. The other authors list only Georgia Tech, as in the
+camera-ready manuscript.
+
+Describe what the study tested and what the software did. Keep author
+names in the byline, citations and metadata rather than repeating them
+in the methods and findings. Place the website link beside the first
+author's name. Label the footer link **Research overview**.
 
 Keep the ORCID links and affiliations above the opening question. Follow the
-lead figure and findings with expandable methods, the verbatim abstract,
-materials, citation and licenses. Preserve `#strategy-diversity`,
+lead figure and findings with expandable questions, the verbatim abstract,
+materials, citation and licenses. Start `#methods` with the assignment's
+market dates and stock, then explain why the reports cannot establish who
+used generative AI. Preserve `#strategy-diversity`,
 `#trading-performance` and `#cross-stock-results`. Keep this page's own
 canonical URL.
+
+## Indicator choices
+
+Open `#demo` to choose five indicators and compare any two terms. The
+starting set matches 2 of 893 students in spring 2022 and 165 of 1,164
+in spring 2026. Replace the relative strength index (RSI) with the simple
+moving average (SMA) and the counts change to 37 and 51. The assignment
+allows at most two of Bollinger Bands, RSI and SMA.
+
+All ten choices stay available. A sixth pick replaces the oldest selection.
+If a pick would break the two-indicator limit, it replaces the oldest choice
+in that group instead. The page names the indicator it removed.
+
+The builder and the trading replay, meaning the backtest of students'
+indicator choices, use the same [counts by term](../replay/designs.json).
+**All five** requires the same five names in any order, with no extras.
+**At least four** also counts sets that contain other indicators. For the starting set, this
+gives 130 of 893 students in spring 2022 and 607 of 1,164 in spring 2026.
+Both comparisons use all contributors as the denominator. Neither compares
+code, trading rules or returns.
+
+The optional experiment removes the most popular designs from each class.
+For the remaining designs, divide the square of the student count by the
+sum of the squared counts per design. The result is the number of equally
+popular sets that would give the same concentration. In spring 2026, removing
+the three most popular sets leaves 724 students and 289 distinct sets.
+The effective count rises from 18.0 to 58.8. The paper reports the starting
+value, not the result of this experiment.
+
+If the source counts change, run `python build_site_data.py` from the
+repository root. It writes [design-counts.js](./assets/design-counts.js)
+with class totals and both counts for the 231 choices. Update the file's
+`?v=` value like the other scripts. No network request or build is needed
+to open the saved page.
 
 ## Temporary layout until JLA publishes
 
@@ -60,13 +102,17 @@ intervals from `data.designs.robustness.by_symbol` in
 [paper_data.json](../paper_data.json). These are not the spring-only percentage
 change. The `#trace-a-number` example identifies `crowd.eff_drop` because two
 different results round to 67.1. Run `python test_site.py` from the repository
-root to check the six stock rows against the supplied aggregate results.
+root to check the indicator choices, the exclusions and the six stock rows
+against the supplied counts and results.
+To include the selection and replacement test, use Python with Playwright
+and set `$env:SITE_BROWSER = "msedge"` before running the command on a
+machine with Edge.
 
 ## Files
 
 - [index.html](./index.html) contains the article details and results.
 - [styles.css](./styles.css) controls screen and print layouts.
-- [site.js](./site.js) handles panel selection and BibTeX copying.
+- [site.js](./site.js) handles the indicator builder, panel selection and BibTeX copying.
 - [Figure 1](./assets/prose.png) compares phrases of different lengths.
   [Figure 4](./assets/crowd.png) compares strategies across classes.
 

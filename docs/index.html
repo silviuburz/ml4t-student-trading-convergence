@@ -24,8 +24,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="Fourteen terms of trading strategies: indicator variety, return correlation, risk-adjusted performance and class size.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=0a75336">
-  <script src="site.js?v=acc2339" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5a21823">
+  <script src="assets/design-counts.js?v=e9cc44c" defer></script>
+  <script src="site.js?v=2836bf1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -137,6 +138,80 @@
           </aside>
         </div>
 
+        <details class="demo" id="demo" hidden>
+          <summary><span class="eyebrow">Try it</span> How many students picked your indicators?</summary>
+          <div class="demo-body">
+            <p>Does your set still look rare if you count near matches?</p>
+            <div class="demo-grid">
+              <fieldset aria-describedby="choice-rule">
+                <legend>Pick five indicators</legend>
+                <div class="choices">
+                  <label title="Relative strength index"><input type="checkbox" name="indicator" value="rsi" checked> RSI</label>
+                  <label title="Simple moving average"><input type="checkbox" name="indicator" value="sma"> SMA</label>
+                  <label><input type="checkbox" name="indicator" value="bollinger" checked> Bollinger Bands</label>
+                  <label><input type="checkbox" name="indicator" value="momentum" checked> Momentum</label>
+                  <label title="Moving average convergence/divergence"><input type="checkbox" name="indicator" value="macd" checked> MACD</label>
+                  <label title="Commodity channel index"><input type="checkbox" name="indicator" value="cci" checked> CCI</label>
+                  <label title="Exponential moving average"><input type="checkbox" name="indicator" value="ema"> EMA</label>
+                  <label title="Stochastic oscillator"><input type="checkbox" name="indicator" value="stochastic"> Stochastic</label>
+                  <label title="Percentage price oscillator"><input type="checkbox" name="indicator" value="ppo"> PPO</label>
+                  <label title="Rate of change"><input type="checkbox" name="indicator" value="roc"> ROC</label>
+                </div>
+                <div class="choice-actions">
+                  <button class="button button-primary" type="button" id="example-set">Swap RSI for SMA</button>
+                  <button class="button" type="button" id="clear-set">Clear all</button>
+                </div>
+                <p class="demo-scope" id="choice-rule"><strong id="replacement" role="status"></strong>
+                  A sixth pick replaces the oldest. Pick a third from RSI, SMA and Bollinger Bands
+                  and it replaces the oldest of that group.</p>
+              </fieldset>
+              <div class="result-context">
+                <fieldset class="match-rule">
+                  <legend>What counts as a match?</legend>
+                  <label><input type="radio" name="match-rule" value="matches" checked> All five</label>
+                  <label><input type="radio" name="match-rule" value="overlap"> At least four</label>
+                </fieldset>
+                <p id="selection" role="status" hidden></p>
+                <div class="match">
+                  <select aria-label="First term" data-initial="Spring 2022"></select>
+                  <output><strong class="share"></strong><span class="students"></span></output>
+                </div>
+                <div class="match">
+                  <select aria-label="Second term" data-initial="Spring 2026"></select>
+                  <output><strong class="share"></strong><span class="students"></span></output>
+                </div>
+                <p class="demo-scope" id="match-note"></p>
+              </div>
+            </div>
+            <details class="experiment">
+              <summary>Can removing designs increase variety?</summary>
+              <p>Start with every reported design in the two classes above. Set aside the students
+                who chose the most popular designs in each class. Watch the last two rows.</p>
+              <fieldset>
+                <legend>Designs to set aside</legend>
+                <label><input type="radio" name="exclude" value="0" checked> None</label>
+                <label><input type="radio" name="exclude" value="1"> Top one</label>
+                <label><input type="radio" name="exclude" value="2"> Top two</label>
+                <label><input type="radio" name="exclude" value="3"> Top three</label>
+              </fieldset>
+              <table id="variety" aria-live="polite" aria-atomic="true">
+                <thead>
+                  <tr><th scope="col">Remaining</th><th scope="col"></th><th scope="col"></th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Students</th><td></td><td></td></tr>
+                  <tr><th scope="row">Distinct sets</th><td></td><td></td></tr>
+                  <tr><th scope="row">Effective sets</th><td></td><td></td></tr>
+                </tbody>
+              </table>
+              <p class="demo-scope">The effective count tells you how many equally popular sets
+                would give the same concentration. A few popular choices can outweigh hundreds of
+                rare ones. The exclusions are an experiment with the public counts, not a result
+                reported in the paper.</p>
+            </details>
+          </div>
+        </details>
+
         <figure class="instrument">
           <div class="figure-heading">
             <span class="eyebrow">Figure 4 &middot; Trading strategies by term</span>
@@ -189,9 +264,27 @@
 
       <section class="section methods" id="methods" aria-labelledby="methods-title">
         <div class="section-heading">
-          <p class="eyebrow">Methods</p>
+          <p class="eyebrow">Methods &amp; interpretation</p>
           <h2 id="methods-title">Comparing strategies across classes</h2>
         </div>
+        <details>
+          <summary>Why use prices from 2008 to 2011, and why JPMorgan Chase?</summary>
+          <p>Project 8 gave every class the same stock and dates. Using the assignment's
+            prices lets the authors compare the students' choices under the same market
+            conditions. Testing each class on prices from its own year would mix changes
+            in those choices with changes in the market.</p>
+          <p>The authors tried five other stocks over the same dates to see whether the
+            decline on JPMorgan Chase carried over. It did not hold across all five.</p>
+        </details>
+        <details>
+          <summary>Could the reports show which students used generative AI?</summary>
+          <p>The authors observed what students submitted, not how they produced it.
+            Two students working independently can pick the same indicators from the
+            assignment's list and describe them in similar terms.</p>
+          <p>The study did not measure individual use of AI tools. To test whether AI
+            changed students' choices, researchers would need independent evidence of
+            tool use and a way to separate its effect from other changes in the course.</p>
+        </details>
         <details>
           <summary>How did the authors reconstruct a strategy?</summary>
           <p>They identified the trading indicators named in each Project 6 report.
@@ -293,7 +386,7 @@
     </main>
 
     <footer class="site-footer">
-      <p><a href="https://silviuburz.com/research/">More research by Silviu Burz</a></p>
+      <p><a href="https://silviuburz.com/research/">Research overview</a></p>
       <p>Code: <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/LICENSE-code">MIT</a>.
         Derived data &amp; docs: <a href="https://github.com/silviuburz/ml4t-student-trading-convergence/blob/main/LICENSE-data">CC BY 4.0</a>.</p>
     </footer>
